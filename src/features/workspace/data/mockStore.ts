@@ -79,6 +79,10 @@ export class MockWorkspaceStore {
       settings: {
         ...seed.settings,
         ...saved.settings,
+        siteName:
+          !saved.settings.siteName || saved.settings.siteName === 'On Premise AI'
+            ? seed.settings.siteName
+            : saved.settings.siteName,
       },
     };
     return refreshStaleTelemetry(hydrated, seed, now);

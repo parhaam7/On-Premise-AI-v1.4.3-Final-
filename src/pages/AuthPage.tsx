@@ -168,13 +168,13 @@ export const AuthPage: React.FC = () => {
       {/* Top Utility Bar */}
       <div className="relative z-10 mx-auto flex w-full max-w-md items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-[12px] border border-[var(--apple-separator-strong)] bg-gradient-to-b from-[#3A3D45] to-[#17181C] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] transition-transform duration-200 hover:scale-105">
-            <BrandMark className="h-5 w-5" />
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-[12px] border border-[var(--apple-separator-strong)] bg-white shadow-[0_2px_10px_rgba(15,23,42,0.08)] transition-transform duration-200 hover:scale-105">
+            <BrandMark size="md" className="h-10 w-10" />
           </div>
           <div>
             <div className="font-display text-[15px] font-semibold tracking-tight">{db.settings.siteName}</div>
             <div className="text-[11px] text-[var(--apple-text-muted)]">
-              {tr('Version 1.3 · Enterprise AI Control Plane', 'نسخه ۱.۳ · سامانه مدیریت هوش مصنوعی')}
+              {tr('Release v.1.4.3', 'نسخه ۱.۴.۳')}
             </div>
           </div>
         </div>
@@ -459,8 +459,8 @@ export const AuthPage: React.FC = () => {
 
       <footer className="relative z-10 text-center text-[11px] text-[var(--m3-text-muted)]">
         {tr(
-          `Private enterprise gateway · v1.3 · ${activeMeta.name} SSO enabled`,
-          `درگاه خصوصی سازمانی · نسخه ۱.۳ · ورود سازمانی ${activeMeta.name} فعال`
+          `${db.settings.siteName} · Release v.1.4.3 · ${activeMeta.name} SSO enabled`,
+          `${db.settings.siteName} · نسخه ۱.۴.۳ · ورود سازمانی ${activeMeta.name} فعال`
         )}
       </footer>
     </div>

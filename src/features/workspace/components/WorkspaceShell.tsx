@@ -231,17 +231,17 @@ export const WorkspaceShell: React.FC<{ children: React.ReactNode }> = ({ childr
         <Link
           href="/"
           onClick={(e) => handleLinkClick(e, 'dashboard')}
-          className="group flex min-w-0 items-center gap-3 text-start transition-transform duration-200 hover:scale-[1.015] active:scale-[0.985]"
+          className="group flex min-w-0 items-center gap-2.5 text-start transition-transform duration-200 hover:scale-[1.015] active:scale-[0.985]"
         >
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] border border-[var(--apple-separator-strong)] bg-gradient-to-b from-[#3A3D45] to-[#17181C] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] transition-transform duration-200 group-hover:scale-105">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-[11px] border border-[var(--apple-separator-strong)] bg-white shadow-[0_2px_8px_rgba(15,23,42,0.08)] transition-transform duration-200 group-hover:scale-105">
             <BrandMark size="md" />
           </div>
           <div className="min-w-0">
-            <div className="font-display truncate text-[14.5px] font-semibold tracking-tight text-[var(--apple-text)]">
+            <div className="font-display line-clamp-2 text-[13px] leading-tight font-semibold tracking-tight text-[var(--apple-text)]">
               {db.settings.siteName}
             </div>
-            <div className="truncate text-[11.5px] text-[var(--apple-text-muted)]">
-              {tr('Release v1.3 · Control Plane', 'نسخه ۱.۳ · سامانه کنترل')}
+            <div className="mt-0.5 truncate text-[11px] text-[var(--apple-text-muted)]">
+              {tr('Release v.1.4.3', 'نسخه ۱.۴.۳')}
             </div>
           </div>
         </Link>
@@ -327,25 +327,14 @@ export const WorkspaceShell: React.FC<{ children: React.ReactNode }> = ({ childr
   );
 
   const headerStart = (
-    <>
-      <button
-        type="button"
-        onClick={() => setMobileMenuOpen(true)}
-        className="apple-glass-pill apple-toolbar-btn h-10 w-10 lg:hidden"
-        aria-label={tr('Open menu', 'باز کردن منو')}
-      >
-        <Menu className="h-4.5 w-4.5" />
-      </button>
-      <div className="apple-glass-pill hidden h-10 min-w-0 items-center gap-2 rounded-full px-3.5 text-xs text-[var(--apple-text-muted)] sm:inline-flex">
-        <span
-          className="h-2 w-2 shrink-0 rounded-full bg-[var(--apple-green-solid)]"
-          aria-hidden="true"
-        />
-        <span className="truncate font-mono text-[11.5px] font-medium text-[var(--apple-text-secondary)] ltr-isolate">
-          {db.settings.gateway}
-        </span>
-      </div>
-    </>
+    <button
+      type="button"
+      onClick={() => setMobileMenuOpen(true)}
+      className="apple-glass-pill apple-toolbar-btn h-10 w-10 lg:hidden"
+      aria-label={tr('Open menu', 'باز کردن منو')}
+    >
+      <Menu className="h-4.5 w-4.5" />
+    </button>
   );
 
   const headerEnd = (

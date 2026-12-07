@@ -29,8 +29,8 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
-const siteName = 'On Premise AI v1.3';
-const siteTitle = 'On Premise AI v1.3 — Enterprise AI Control Plane';
+const siteName = 'Dide Negar AI Management';
+const siteTitle = 'Dide Negar AI Management — Release v.1.4.3';
 const siteDescription =
   'Self-hosted enterprise AI gateway and governance control plane for rules, models, users, API keys, usage analytics, and audit logs.';
 

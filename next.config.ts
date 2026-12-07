@@ -20,9 +20,6 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   pageExtensions: ['app.tsx', 'app.ts'],
   output: process.env.NEXT_OUTPUT_STANDALONE === 'true' ? 'standalone' : undefined,
-  images: {
-    unoptimized: true,
-  },
   async headers() {
     return [
       {

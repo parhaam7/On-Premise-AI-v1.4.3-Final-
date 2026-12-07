@@ -1244,7 +1244,7 @@ export function createSeedDatabase(now = Date.now()): AppDatabase {
     audit,
     attributes: [{ id: 'office', label: 'Office / Location' }],
     settings: {
-      siteName: 'On Premise AI',
+      siteName: 'Dide Negar AI Management',
       support: 'support@onprem.example',
       timezone: 'Asia/Tehran',
       announcement: '',

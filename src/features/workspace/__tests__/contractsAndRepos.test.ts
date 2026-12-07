@@ -168,7 +168,7 @@ describe('@features/workspace Stateful Mock Backend & Repositories', () => {
 
     // Deterministic reset restores original seed
     const resetDb = await repos.workspace.resetWorkspace();
-    expect(resetDb.settings.siteName).toBe('On Premise AI');
+    expect(resetDb.settings.siteName).toBe('Dide Negar AI Management');
   });
 
   it('simulates empty, error, and AbortSignal cancellation states cleanly', async () => {
