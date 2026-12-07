@@ -1,0 +1,1094 @@
+/* ==========================================================================
+   FLUID APPLE SPRING KEYFRAMES
+   ========================================================================== */
+@keyframes applePageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.994);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes appleStaggerRise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes appleBackdropFade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes appleSheetSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(32px) scale(0.988);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes appleSheetSlideInRtl {
+  0% {
+    opacity: 0;
+    transform: translateX(-32px) scale(0.988);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes appleMobileDrawerIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-24px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes appleMobileDrawerInRtl {
+  0% {
+    opacity: 0;
+    transform: translateX(24px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes appleAlertPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes applePopoverPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes appleToastRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes appleChartReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--apple-canvas);
+    color: var(--apple-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  .dark body {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  h2, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.012em;
+  }
+
+  html[lang="fa"] {
+    font-family: var(--font-fa);
+    line-height: 1.65;
+  }
+
+  html[lang="fa"] h1,
+  html[lang="fa"] h2,
+  html[lang="fa"] .font-display {
+    font-family: var(--font-fa);
+  }
+
+  html[lang="fa"] * {
+    letter-spacing: 0 !important;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--apple-blue);
+    outline-offset: 2px;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    transition:
+      border-color 180ms var(--apple-ease),
+      box-shadow 180ms var(--apple-ease),
+      background-color 180ms var(--apple-ease);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):hover:not(:disabled),
+  select:hover:not(:disabled),
+  textarea:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--apple-blue) 42%, var(--apple-separator-strong));
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: var(--apple-blue) !important;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--apple-blue) 45%, transparent);
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--apple-blue);
+  }
+}
+
+/* ==========================================================================
+   LIQUID GLASS SURFACES, STRICTLY INTERIOR GLOWS & MINIMALIST TABLES
+   (Inside @layer components so Tailwind responsive utilities always win)
+   ========================================================================== */
+@layer components {
+  /* Minimal Sidebar Surface (Clean matte-frosted Apple sidebar — matches Series A ref) */
+  .apple-sidebar-panel {
+    position: relative;
+    background-color: var(--apple-sidebar-bg);
+    backdrop-filter: blur(var(--apple-glass-blur)) saturate(var(--apple-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--apple-glass-blur)) saturate(var(--apple-glass-saturate));
+    border: 1px solid var(--apple-separator);
+    box-shadow: var(--apple-glass-specular);
+  }
+
+  /* Compact Floating Liquid Glass Capsule (Top pills, [ Search | Filter ] toolbar pills) */
+  .apple-glass-pill {
+    position: relative;
+    background-color: var(--apple-glass-bg);
+    background-image: var(--apple-glass-gradient);
+    backdrop-filter: blur(var(--apple-glass-blur)) saturate(var(--apple-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--apple-glass-blur)) saturate(var(--apple-glass-saturate));
+    border: 1px solid var(--apple-glass-outer-stroke);
+    box-shadow: var(--apple-glass-specular);
+    transition:
+      border-color 220ms var(--apple-ease),
+      background-color 220ms var(--apple-ease);
+  }
+
+  /* Regular Liquid Glass Surface (Floating chrome containers) */
+  .apple-glass-regular {
+    position: relative;
+    background-color: var(--apple-glass-bg);
+    background-image: var(--apple-glass-gradient);
+    backdrop-filter: blur(var(--apple-glass-blur)) saturate(var(--apple-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--apple-glass-blur)) saturate(var(--apple-glass-saturate));
+    border: 1px solid var(--apple-glass-outer-stroke);
+    box-shadow: var(--apple-glass-specular);
+    transition:
+      border-color 240ms var(--apple-ease),
+      background-color 240ms var(--apple-ease);
+  }
+
+  /* Elevated Transient Liquid Glass (Alerts, Popovers, Tooltips, HUD Toasts) */
+  .apple-glass-popover {
+    background-color: var(--apple-glass-bg-elevated);
+    background-image: var(--apple-glass-gradient-elevated);
+    backdrop-filter: blur(28px) saturate(200%);
+    -webkit-backdrop-filter: blur(28px) saturate(200%);
+    border: 1px solid var(--apple-glass-outer-stroke);
+    box-shadow: var(--apple-glass-shadow), var(--apple-glass-specular);
+  }
+
+  /* Progressive Variable-Blur Header Backdrop (0% blur at bottom -> 100% blur at top)
+     Six stepped backdrop-filter slices with overlapping linear-gradient masks
+     produce a true smooth Apple variable blur with zero hard bottom edge and
+     zero nested-backdrop-filter flicker on the floating glass pills above. */
+  .apple-top-header {
+    isolation: isolate;
+  }
+
+  .apple-progressive-blur {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    bottom: -24px;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .apple-progressive-blur-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .apple-progressive-blur-1 {
+    backdrop-filter: blur(1.5px);
+    -webkit-backdrop-filter: blur(1.5px);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  }
+
+  .apple-progressive-blur-2 {
+    backdrop-filter: blur(3.5px);
+    -webkit-backdrop-filter: blur(3.5px);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 86%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 86%);
+  }
+
+  .apple-progressive-blur-3 {
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 44%, transparent 72%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 44%, transparent 72%);
+  }
+
+  .apple-progressive-blur-4 {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 58%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 58%);
+  }
+
+  .apple-progressive-blur-5 {
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 18%, transparent 44%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 18%, transparent 44%);
+  }
+
+  .apple-progressive-blur-6 {
+    backdrop-filter: blur(40px) saturate(160%);
+    -webkit-backdrop-filter: blur(40px) saturate(160%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 8%, transparent 30%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 8%, transparent 30%);
+  }
+
+  .apple-progressive-blur-tint {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--apple-canvas) 76%, transparent) 0%,
+      color-mix(in srgb, var(--apple-canvas) 44%, transparent) 48%,
+      color-mix(in srgb, var(--apple-canvas) 12%, transparent) 78%,
+      transparent 100%
+    );
+  }
+
+  /* Calm, Ultra-Minimal Canvas (Series B graphite dark / crisp light) */
+  .apple-app-canvas {
+    position: relative;
+    background-color: var(--apple-canvas);
+  }
+
+  /* Motion Animation Utility Classes (backwards fill avoids trapping z-index stacking contexts after entrance) */
+  .apple-page-enter {
+    animation: applePageEnter 320ms var(--apple-spring) backwards;
+  }
+
+  .apple-stagger > * {
+    animation: appleStaggerRise 360ms var(--apple-spring) backwards;
+  }
+  .apple-stagger > *:nth-child(1) { animation-delay: 0ms; }
+  .apple-stagger > *:nth-child(2) { animation-delay: 40ms; }
+  .apple-stagger > *:nth-child(3) { animation-delay: 80ms; }
+  .apple-stagger > *:nth-child(4) { animation-delay: 120ms; }
+  .apple-stagger > *:nth-child(5) { animation-delay: 160ms; }
+
+  .apple-backdrop-enter {
+    animation: appleBackdropFade 200ms var(--apple-ease) both;
+  }
+
+  .apple-sheet-enter {
+    animation: appleSheetSlideIn 340ms var(--apple-spring) both;
+  }
+  [dir="rtl"] .apple-sheet-enter {
+    animation: appleSheetSlideInRtl 340ms var(--apple-spring) both;
+  }
+
+  .apple-mobile-drawer-enter {
+    animation: appleMobileDrawerIn 320ms var(--apple-spring) both;
+  }
+  [dir="rtl"] .apple-mobile-drawer-enter {
+    animation: appleMobileDrawerInRtl 320ms var(--apple-spring) both;
+  }
+
+  .apple-alert-enter {
+    animation: appleAlertPop 280ms var(--apple-spring-bounce) both;
+  }
+
+  .apple-popover-enter {
+    transform-origin: top center;
+    animation: applePopoverPop 220ms var(--apple-spring) both;
+  }
+
+  .apple-toast-enter {
+    animation: appleToastRise 320ms var(--apple-spring-bounce) both;
+  }
+
+  .apple-chart-reveal {
+    animation: appleChartReveal 340ms var(--apple-spring) both;
+  }
+
+  /* ========================================================================
+     MINIMALIST CARDS & TABLES (Series B: Flat, Crisp Hairlines, Zero Bleed)
+     ======================================================================== */
+  .m3-card,
+  .apple-card {
+    background-color: var(--apple-surface);
+    border-radius: var(--apple-radius-card);
+    border: 1px solid var(--apple-separator);
+    box-shadow: none;
+    transition:
+      border-color 220ms var(--apple-ease),
+      transform 260ms var(--apple-spring-bounce);
+  }
+
+  .m3-card-tonal {
+    background-color: var(--apple-surface-secondary);
+    border-radius: var(--apple-radius-card);
+    border: 1px solid var(--apple-separator);
+  }
+
+  /* Minimalist Table Container (Matches Series B B-1..B-4) */
+  .apple-minimal-table {
+    background-color: var(--apple-surface);
+    border-radius: var(--apple-radius-card);
+    border: 1px solid var(--apple-separator);
+    overflow: hidden;
+    box-shadow: none;
+  }
+
+  .apple-minimal-table thead tr {
+    background-color: var(--apple-table-head);
+    border-bottom: 1px solid var(--apple-separator);
+  }
+
+  .apple-minimal-table thead th {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--apple-text-secondary);
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .apple-minimal-table tbody tr {
+    transition: background-color 160ms var(--apple-ease);
+  }
+
+  .apple-minimal-table tbody tr:hover {
+    background-color: var(--apple-row-hover);
+  }
+
+  /* Interactive Card — Strictly Interior Frame Illumination + Scale-Up (ZERO outer shadow) */
+  .m3-card-interactive {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--apple-surface);
+    border-radius: var(--apple-radius-card);
+    border: 1px solid var(--apple-separator);
+    box-shadow: none;
+    transition:
+      box-shadow 220ms var(--apple-ease),
+      border-color 220ms var(--apple-ease),
+      transform 280ms var(--apple-spring-bounce),
+      background-color 220ms var(--apple-ease);
+  }
+
+  .m3-card-interactive::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      240px circle at var(--apple-glow-x, 50%) var(--apple-glow-y, 50%),
+      var(--apple-hover-spot-tint),
+      transparent 72%
+    );
+    transition: opacity 220ms var(--apple-ease);
+  }
+
+  .m3-card-interactive:hover {
+    transform: scale(1.012);
+    box-shadow: var(--apple-inner-hover-card);
+    border-color: color-mix(in srgb, var(--apple-blue) 42%, var(--apple-separator));
+  }
+
+  .m3-card-interactive:hover::before {
+    opacity: 1;
+  }
+
+  .m3-card-interactive:active {
+    transform: scale(0.992);
+  }
+
+  /* Interactive Interior-Glow Utility (KPI tiles, Spotlight, Demo Accounts — ZERO outer shadow) */
+  .apple-interactive-glow {
+    position: relative;
+    overflow: hidden;
+    box-shadow: none;
+    transition:
+      transform 260ms var(--apple-spring-bounce),
+      box-shadow 220ms var(--apple-ease),
+      border-color 200ms var(--apple-ease),
+      background-color 200ms var(--apple-ease);
+  }
+
+  .apple-interactive-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      190px circle at var(--apple-glow-x, 50%) var(--apple-glow-y, 50%),
+      var(--apple-hover-spot-tint),
+      transparent 72%
+    );
+    transition: opacity 200ms var(--apple-ease);
+  }
+
+  .apple-interactive-glow:hover:not(:disabled) {
+    transform: scale(1.016);
+    box-shadow: var(--apple-inner-hover-neutral);
+  }
+
+  .apple-interactive-glow:hover:not(:disabled)::before {
+    opacity: 1;
+  }
+
+  .apple-interactive-glow:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  /* ========================================================================
+     SIDEBAR NAV ITEMS (Matches Screenshot_2026-12-02_at_13.34.24 EXACTLY!)
+     - Zero outer shadow/glow underneath
+     - Hovered item: soft luminous radial glow strictly INSIDE clipped frame
+     - Active item: crisp 1px blue border + subtle sapphire glass fill inside
+     ======================================================================== */
+  .apple-nav-item {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid transparent;
+    box-shadow: none;
+    transition:
+      transform 250ms var(--apple-spring-bounce),
+      background-color 180ms var(--apple-ease),
+      border-color 180ms var(--apple-ease),
+      color 160ms var(--apple-ease);
+  }
+
+  .apple-nav-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      140px circle at var(--apple-glow-x, 65%) var(--apple-glow-y, 50%),
+      var(--apple-hover-spot-soft),
+      transparent 72%
+    );
+    transition: opacity 200ms var(--apple-ease);
+  }
+
+  .apple-nav-item:hover {
+    transform: scale(1.018);
+    box-shadow: none;
+  }
+
+  .apple-nav-item:hover::before {
+    opacity: 1;
+  }
+
+  .apple-nav-item:active {
+    transform: scale(0.98);
+  }
+
+  .apple-nav-item-active {
+    border-color: var(--apple-blue-border);
+    background-color: var(--apple-blue-tint);
+    background-image: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .apple-nav-item-active::before {
+    background: radial-gradient(
+      150px circle at var(--apple-glow-x, 50%) var(--apple-glow-y, 50%),
+      rgba(102, 178, 255, 0.18),
+      transparent 72%
+    );
+  }
+
+  .apple-nav-item-active:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 0 18px rgba(56, 139, 255, 0.16);
+  }
+
+  /* ========================================================================
+     APPLE INTERACTIVE BUTTONS — STRICTLY INTERIOR FRAME GLOW + SCALE-UP
+     (ZERO drop-shadow or outer glow underneath!)
+     ======================================================================== */
+  .m3-btn-filled {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--apple-blue) 76%, #7CC4FF 24%) 0%,
+      var(--apple-blue) 52%,
+      color-mix(in srgb, var(--apple-blue) 88%, #0044A8 12%) 100%
+    );
+    color: #FFFFFF;
+    font-weight: 600;
+    padding: 0.525rem 1.15rem;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.44),
+      inset 0 -1px 0 rgba(0, 30, 90, 0.22);
+    transition:
+      transform 260ms var(--apple-spring-bounce),
+      box-shadow 220ms var(--apple-ease),
+      border-color 200ms var(--apple-ease),
+      filter 180ms var(--apple-ease),
+      opacity 180ms var(--apple-ease);
+  }
+
+  .m3-btn-filled::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      115px circle at var(--apple-glow-x, 50%) var(--apple-glow-y, 50%),
+      rgba(255, 255, 255, 0.40),
+      transparent 70%
+    );
+    transition: opacity 180ms var(--apple-ease);
+  }
+
+  .m3-btn-filled:hover:not(:disabled) {
+    transform: scale(1.035);
+    border-color: rgba(255, 255, 255, 0.36);
+    box-shadow: var(--apple-inner-hover-blue);
+    filter: brightness(1.05);
+  }
+
+  .m3-btn-filled:hover:not(:disabled)::before {
+    opacity: 1;
+  }
+
+  .m3-btn-filled:active:not(:disabled) {
+    transform: scale(0.965);
+    filter: brightness(0.96);
+  }
+
+  /* Quiet Secondary Capsule Button — Strictly Interior Glow + Scale */
+  .m3-btn-tonal {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 9999px;
+    border: 1px solid var(--apple-separator);
+    background-color: var(--apple-fill-tertiary);
+    color: var(--apple-text);
+    font-weight: 500;
+    padding: 0.5rem 1.05rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transition:
+      transform 260ms var(--apple-spring-bounce),
+      box-shadow 200ms var(--apple-ease),
+      background-color 180ms var(--apple-ease),
+      border-color 180ms var(--apple-ease),
+      color 160ms var(--apple-ease);
+  }
+
+  .m3-btn-tonal::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      110px circle at var(--apple-glow-x, 50%) var(--apple-glow-y, 50%),
+      var(--apple-hover-spot),
+      transparent 72%
+    );
+    transition: opacity 180ms var(--apple-ease);
+  }
+
+  .m3-btn-tonal:hover:not(:disabled) {
+    transform: scale(1.03);
+    background-color: var(--apple-fill-secondary);
+    border-color: var(--apple-separator-strong);
+    box-shadow: var(--apple-inner-hover-neutral);
+  }
+
+  .m3-btn-tonal:hover:not(:disabled)::before {
+    opacity: 1;
+  }
+
+  .m3-btn-tonal:active:not(:disabled) {
+    transform: scale(0.965);
+  }
+
+  /* Secondary Hairline Capsule Button — Strictly Interior Glow + Scale */
+  .m3-btn-outlined {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 9999px;
+    border: 1px solid var(--apple-separator-strong);
+    background-color: var(--apple-surface);
+    color: var(--apple-text);
+    font-weight: 500;
+    padding: 0.5rem 1.05rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition:
+      transform 260ms var(--apple-spring-bounce),
+      box-shadow 200ms var(--apple-ease),
+      background-color 180ms var(--apple-ease),
+      border-color 180ms var(--apple-ease),
+      color 160ms var(--apple-ease);
+  }
+
+  .m3-btn-outlined::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      110px circle at var(--apple-glow-x, 50%) var(--apple-glow-y, 50%),
+      var(--apple-hover-spot-tint),
+      transparent 72%
+    );
+    transition: opacity 180ms var(--apple-ease);
+  }
+
+  .m3-btn-outlined:hover:not(:disabled) {
+    transform: scale(1.03);
+    border-color: color-mix(in srgb, var(--apple-blue) 48%, var(--apple-separator-strong));
+    color: var(--apple-blue);
+    box-shadow: var(--apple-inner-hover-neutral);
+  }
+
+  .m3-btn-outlined:hover:not(:disabled)::before {
+    opacity: 1;
+  }
+
+  .m3-btn-outlined:active:not(:disabled) {
+    transform: scale(0.965);
+  }
+
+  /* Toolbar / Pill-Scoped Interactive Control — Strictly Interior Glow + Scale */
+  .apple-toolbar-btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-radius: 9999px;
+    color: var(--apple-text-secondary);
+    font-weight: 500;
+    box-shadow: none;
+    transition:
+      transform 250ms var(--apple-spring-bounce),
+      box-shadow 180ms var(--apple-ease),
+      background-color 160ms var(--apple-ease),
+      color 160ms var(--apple-ease);
+  }
+
+  .apple-toolbar-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      80px circle at var(--apple-glow-x, 50%) var(--apple-glow-y, 50%),
+      var(--apple-hover-spot),
+      transparent 70%
+    );
+    transition: opacity 160ms var(--apple-ease);
+  }
+
+  .apple-toolbar-btn:hover:not(:disabled) {
+    transform: scale(1.05);
+    background-color: var(--apple-fill-tertiary);
+    color: var(--apple-text);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .apple-toolbar-btn:hover:not(:disabled)::before {
+    opacity: 1;
+  }
+
+  .apple-toolbar-btn:active:not(:disabled) {
+    transform: scale(0.94);
+  }
+
+  .m3-fab {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--apple-blue) 76%, #7CC4FF 24%) 0%,
+      var(--apple-blue) 100%
+    );
+    color: #FFFFFF;
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    transition:
+      transform 260ms var(--apple-spring-bounce),
+      box-shadow 220ms var(--apple-ease),
+      filter 180ms var(--apple-ease);
+  }
+
+  .m3-fab::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      115px circle at var(--apple-glow-x, 50%) var(--apple-glow-y, 50%),
+      rgba(255, 255, 255, 0.40),
+      transparent 70%
+    );
+    transition: opacity 180ms var(--apple-ease);
+  }
+
+  .m3-fab:hover:not(:disabled) {
+    transform: scale(1.035);
+    box-shadow: var(--apple-inner-hover-blue);
+    filter: brightness(1.05);
+  }
+
+  .m3-fab:hover:not(:disabled)::before {
+    opacity: 1;
+  }
+
+  .m3-fab:active:not(:disabled) {
+    transform: scale(0.965);
+  }
+
+  /* Icon Button — Strictly Interior Glow + Scale (ZERO outer shadow) */
+  .m3-icon-btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    color: var(--apple-text-secondary);
+    box-shadow: none;
+    transition:
+      transform 250ms var(--apple-spring-bounce),
+      box-shadow 180ms var(--apple-ease),
+      background-color 160ms var(--apple-ease),
+      color 160ms var(--apple-ease);
+  }
+
+  .m3-icon-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      52px circle at var(--apple-glow-x, 50%) var(--apple-glow-y, 50%),
+      var(--apple-hover-spot),
+      transparent 72%
+    );
+    transition: opacity 160ms var(--apple-ease);
+  }
+
+  .m3-icon-btn:hover:not(:disabled) {
+    transform: scale(1.08);
+    background-color: var(--apple-fill-tertiary);
+    color: var(--apple-text);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .m3-icon-btn:hover:not(:disabled)::before {
+    opacity: 1;
+  }
+
+  .m3-icon-btn:active:not(:disabled) {
+    transform: scale(0.92);
+  }
+
+  /* Interactive Model Chip — Strictly Interior Glow + Scale (ZERO outer shadow) */
+  .apple-chip {
+    position: relative;
+    overflow: hidden;
+    box-shadow: none;
+    transition:
+      transform 240ms var(--apple-spring-bounce),
+      box-shadow 180ms var(--apple-ease),
+      border-color 160ms var(--apple-ease),
+      background-color 160ms var(--apple-ease),
+      color 160ms var(--apple-ease);
+  }
+
+  .apple-chip::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      70px circle at var(--apple-glow-x, 50%) var(--apple-glow-y, 50%),
+      var(--apple-hover-spot-tint),
+      transparent 72%
+    );
+    transition: opacity 160ms var(--apple-ease);
+  }
+
+  .apple-chip:hover {
+    transform: scale(1.04);
+    box-shadow: inset 0 0 12px rgba(0, 122, 255, 0.14);
+  }
+
+  .apple-chip:hover::before {
+    opacity: 1;
+  }
+
+  .apple-chip:active {
+    transform: scale(0.96);
+  }
+
+  .m3-surface-elevation-1 {
+    box-shadow: none;
+  }
+
+  .m3-surface-elevation-2 {
+    box-shadow: none;
+  }
+
+  .m3-surface-elevation-3 {
+    box-shadow: var(--apple-shadow-sheet);
+  }
+}
+
+/* Fallback when backdrop-filter is unsupported */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .apple-sidebar-panel,
+  .apple-glass-pill,
+  .apple-glass-regular,
+  .apple-glass-popover {
+    background-color: var(--apple-glass-solid-fallback);
+    background-image: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .apple-progressive-blur-layer {
+    display: none;
+  }
+  .apple-progressive-blur-tint {
+    background: linear-gradient(to bottom, var(--apple-canvas) 0%, var(--apple-canvas) 74%, transparent 100%);
+  }
+}
+
+/* Accessibility: Reduced Transparency & Increased Contrast Overrides */
+.reduce-transparency .apple-sidebar-panel,
+.reduce-transparency .apple-glass-pill,
+.reduce-transparency .apple-glass-regular,
+.reduce-transparency .apple-glass-popover {
+  background-color: var(--apple-glass-solid-fallback) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: var(--apple-separator-opaque) !important;
+}
+
+.reduce-transparency .apple-progressive-blur-layer {
+  display: none !important;
+}
+
+.reduce-transparency .apple-progressive-blur-tint {
+  background: linear-gradient(to bottom, var(--apple-canvas) 0%, var(--apple-canvas) 76%, transparent 100%) !important;
+}
+
+@media (prefers-contrast: more) {
+  .apple-sidebar-panel,
+  .apple-glass-pill,
+  .apple-glass-regular,
+  .apple-glass-popover {
+    background-color: var(--apple-glass-solid-fallback) !important;
+    background-image: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1.5px solid var(--apple-separator-strong) !important;
+  }
+  .apple-progressive-blur-layer {
+    display: none !important;
+  }
+  .apple-progressive-blur-tint {
+    background: linear-gradient(to bottom, var(--apple-canvas) 0%, var(--apple-canvas) 76%, transparent 100%) !important;
+  }
+  .m3-card,
+  .m3-card-tonal,
+  .m3-card-interactive,
+  .apple-minimal-table {
+    border: 1.5px solid var(--apple-separator-strong) !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Hide scrollbars globally across all browsers while preserving scroll behavior */
+html,
+body,
+*,
+*::before,
+*::after {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+::-webkit-scrollbar,
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Global Apple-spaced Select Chevron (symmetrical 12px end inset, LTR & RTL safe) */
+select:not([multiple]):not([size]) {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: var(--apple-select-chevron);
+  background-repeat: no-repeat;
+  background-size: 13px 13px;
+  background-position: right 0.75rem center;
+  padding-inline-end: 2.25rem;
+  cursor: pointer;
+}
+
+select:not([multiple]):not([size]):disabled {
+  cursor: not-allowed;
+}
+
+[dir="rtl"] select:not([multiple]):not([size]) {
+  background-position: left 0.75rem center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,318 @@
+/* ==========================================================================
+   Apple Design Language (iOS 26 / macOS Tahoe HIG + Liquid Glass)
+   Refined Minimalist Surface System + Strictly Interior Frame Glows &
+   Fluid Apple Spring Motion System
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  /* Apple Typography Stack (Native SF Pro on Apple OS + next/font/google variables) */
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-fa: var(--font-vazirmatn), "Vazirmatn", -apple-system, BlinkMacSystemFont, var(--font-plus-jakarta-sans), Tahoma, system-ui, sans-serif;
+  --font-mono: "SF Mono", var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Content Layer — Ultra-Minimal Light Palette */
+  --apple-canvas: #F6F7F9;
+  --apple-surface: #FFFFFF;
+  --apple-surface-secondary: #F2F4F7;
+  --apple-surface-tertiary: #E8EBF0;
+  --apple-table-head: rgba(15, 23, 42, 0.028);
+  --apple-row-hover: rgba(15, 23, 42, 0.028);
+  --apple-fill-quaternary: rgba(15, 23, 42, 0.045);
+  --apple-fill-tertiary: rgba(15, 23, 42, 0.075);
+  --apple-fill-secondary: rgba(15, 23, 42, 0.12);
+
+  /* Hairline Separators & Borders */
+  --apple-separator: rgba(15, 23, 42, 0.085);
+  --apple-separator-strong: rgba(15, 23, 42, 0.15);
+  --apple-separator-opaque: #D4D7DD;
+
+  /* Label Hierarchy */
+  --apple-text: #16181D;
+  --apple-text-secondary: #535865;
+  --apple-text-muted: #7C8290;
+  --apple-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M3.25 5.25L7 9L10.75 5.25' stroke='%23535865' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  /* Apple System Accents & Semantic Colors */
+  --apple-blue: #007AFF;
+  --apple-blue-hover: #0066D6;
+  --apple-blue-tint: rgba(0, 122, 255, 0.11);
+  --apple-blue-border: rgba(0, 122, 255, 0.42);
+  --apple-blue-text-on-tint: #0058C4;
+  --apple-blue-glow: rgba(0, 122, 255, 0.24);
+
+  --apple-green: #1B7E32;
+  --apple-green-solid: #34C759;
+  --apple-green-tint: rgba(52, 199, 89, 0.13);
+  --apple-green-glow: rgba(52, 199, 89, 0.30);
+
+  --apple-orange: #B25E00;
+  --apple-orange-solid: #FF9500;
+  --apple-orange-tint: rgba(255, 149, 0, 0.13);
+
+  --apple-red: #D70015;
+  --apple-red-solid: #FF3B30;
+  --apple-red-tint: rgba(255, 59, 48, 0.11);
+  --apple-red-glow: rgba(255, 59, 48, 0.26);
+
+  --apple-indigo: #5856D6;
+  --apple-indigo-tint: rgba(88, 86, 214, 0.11);
+
+  /* Functional Layer — Minimal Liquid Glass Material (Light) */
+  --apple-sidebar-bg: rgba(255, 255, 255, 0.86);
+  --apple-glass-bg: rgba(255, 255, 255, 0.78);
+  --apple-glass-gradient: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.90) 0%,
+    rgba(248, 250, 253, 0.76) 100%
+  );
+  --apple-glass-bg-elevated: rgba(255, 255, 255, 0.92);
+  --apple-glass-gradient-elevated: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(250, 251, 254, 0.90) 100%
+  );
+  --apple-glass-solid-fallback: #FFFFFF;
+  --apple-glass-outer-stroke: rgba(15, 23, 42, 0.10);
+  --apple-glass-specular:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 0 rgba(15, 23, 42, 0.03);
+  --apple-glass-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.10);
+  --apple-glass-blur: 22px;
+  --apple-glass-saturate: 185%;
+
+  /* Strictly Interior Hover Illumination Tokens (Light — ZERO outer glow) */
+  --apple-hover-spot: rgba(255, 255, 255, 0.85);
+  --apple-hover-spot-tint: rgba(0, 122, 255, 0.13);
+  --apple-hover-spot-soft: rgba(15, 23, 42, 0.06);
+  --apple-inner-hover-neutral:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 18px rgba(0, 122, 255, 0.08);
+  --apple-inner-hover-blue:
+    inset 0 1px 0 rgba(255, 255, 255, 0.56),
+    inset 0 -1px 0 rgba(0, 42, 110, 0.18),
+    inset 0 0 22px rgba(255, 255, 255, 0.24);
+  --apple-inner-hover-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 0 26px rgba(0, 122, 255, 0.06);
+
+  /* Concentric Radii & Authentic Apple Spring Curves */
+  --apple-radius-card: 18px;
+  --apple-radius-inner: 12px;
+  --apple-radius-control: 10px;
+  --apple-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --apple-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --apple-spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Calm Surface Shadows (Sheets & Popovers only; cards/controls stay flat & crisp) */
+  --apple-shadow-card: none;
+  --apple-shadow-hover: none;
+  --apple-shadow-sheet: 0 24px 64px -16px rgba(15, 23, 42, 0.20), 0 6px 20px -6px rgba(15, 23, 42, 0.08);
+
+  /* Semantic Compatibility Aliases */
+  --m3-bg: var(--apple-canvas);
+  --m3-surface-dim: #E5E7EC;
+  --m3-surface: var(--apple-surface);
+  --m3-surface-low: var(--apple-surface-secondary);
+  --m3-surface-container: var(--apple-surface-tertiary);
+  --m3-surface-high: rgba(15, 23, 42, 0.075);
+  --m3-surface-highest: rgba(15, 23, 42, 0.12);
+
+  --m3-outline: var(--apple-separator-strong);
+  --m3-outline-subtle: var(--apple-separator);
+
+  --m3-text: var(--apple-text);
+  --m3-text-secondary: var(--apple-text-secondary);
+  --m3-text-muted: var(--apple-text-muted);
+
+  --m3-primary: var(--apple-blue);
+  --m3-primary-hover: var(--apple-blue-hover);
+  --m3-on-primary: #FFFFFF;
+  --m3-primary-container: var(--apple-blue-tint);
+  --m3-on-primary-container: var(--apple-blue-text-on-tint);
+
+  --m3-secondary: var(--apple-text-secondary);
+  --m3-secondary-container: var(--apple-fill-tertiary);
+  --m3-on-secondary-container: var(--apple-text);
+
+  --m3-tertiary: var(--apple-indigo);
+  --m3-tertiary-container: var(--apple-indigo-tint);
+  --m3-on-tertiary-container: #3E3CB8;
+
+  --m3-inverse-surface: rgba(24, 25, 29, 0.94);
+  --m3-inverse-on-surface: #F5F5F7;
+  --m3-inverse-primary: #409CFF;
+
+  --m3-success: var(--apple-green);
+  --m3-success-bg: var(--apple-green-tint);
+  --m3-on-success-container: #0D4B1B;
+  --m3-warning: var(--apple-orange);
+  --m3-warning-bg: var(--apple-orange-tint);
+  --m3-on-warning-container: #5C3000;
+  --m3-error: var(--apple-red);
+  --m3-on-error: #FFFFFF;
+  --m3-error-bg: var(--apple-red-tint);
+  --m3-on-error-container: #7D0B14;
+  --m3-violet: var(--apple-indigo);
+  --m3-violet-bg: var(--apple-indigo-tint);
+
+  --m3-shadow-1: none;
+  --m3-shadow-2: none;
+  --m3-shadow-3: var(--apple-glass-shadow);
+  --m3-shadow-4: var(--apple-shadow-sheet);
+
+  --m3-ease-standard: var(--apple-ease);
+  --m3-ease-emphasized: var(--apple-spring);
+
+  /* Apple Charts Palette */
+  --chart-1: #007AFF;
+  --chart-2: #30B0C7;
+  --chart-3: #5856D6;
+  --chart-4: #FF9500;
+  --chart-5: #8E8E93;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Content Layer — Ultra-Minimal Graphite Dark Palette (Matches Series A & B) */
+  --apple-canvas: #131417;
+  --apple-surface: #1A1B1F;
+  --apple-surface-secondary: #202227;
+  --apple-surface-tertiary: #282B31;
+  --apple-table-head: rgba(255, 255, 255, 0.032);
+  --apple-row-hover: rgba(255, 255, 255, 0.028);
+  --apple-fill-quaternary: rgba(255, 255, 255, 0.055);
+  --apple-fill-tertiary: rgba(255, 255, 255, 0.085);
+  --apple-fill-secondary: rgba(255, 255, 255, 0.13);
+
+  /* Dark Hairlines */
+  --apple-separator: rgba(255, 255, 255, 0.085);
+  --apple-separator-strong: rgba(255, 255, 255, 0.155);
+  --apple-separator-opaque: #32353C;
+
+  /* Dark Labels */
+  --apple-text: #F2F3F5;
+  --apple-text-secondary: #A1A6B0;
+  --apple-text-muted: #7C828E;
+  --apple-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M3.25 5.25L7 9L10.75 5.25' stroke='%23A1A6B0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  /* Apple Dark Mode System Accents */
+  --apple-blue: #1677FF;
+  --apple-blue-hover: #3B8EFF;
+  --apple-blue-tint: rgba(29, 98, 206, 0.24);
+  --apple-blue-border: rgba(56, 139, 255, 0.68);
+  --apple-blue-text-on-tint: #66B2FF;
+  --apple-blue-glow: rgba(22, 119, 255, 0.34);
+
+  --apple-green: #30D158;
+  --apple-green-solid: #30D158;
+  --apple-green-tint: rgba(48, 209, 88, 0.16);
+  --apple-green-glow: rgba(48, 209, 88, 0.30);
+
+  --apple-orange: #FF9F0A;
+  --apple-orange-solid: #FF9F0A;
+  --apple-orange-tint: rgba(255, 159, 10, 0.16);
+
+  --apple-red: #FF453A;
+  --apple-red-solid: #FF453A;
+  --apple-red-tint: rgba(255, 69, 58, 0.16);
+  --apple-red-glow: rgba(255, 69, 58, 0.30);
+
+  --apple-indigo: #5E5CE6;
+  --apple-indigo-tint: rgba(94, 92, 230, 0.20);
+
+  /* Dark Minimal Liquid Glass Optical Material */
+  --apple-sidebar-bg: #1D1E22;
+  --apple-glass-bg: rgba(31, 33, 38, 0.78);
+  --apple-glass-gradient: linear-gradient(
+    180deg,
+    rgba(46, 49, 56, 0.68) 0%,
+    rgba(28, 30, 35, 0.78) 100%
+  );
+  --apple-glass-bg-elevated: rgba(34, 36, 42, 0.92);
+  --apple-glass-gradient-elevated: linear-gradient(
+    180deg,
+    rgba(48, 51, 58, 0.94) 0%,
+    rgba(30, 32, 37, 0.92) 100%
+  );
+  --apple-glass-solid-fallback: #1D1E22;
+  --apple-glass-outer-stroke: rgba(255, 255, 255, 0.13);
+  --apple-glass-specular:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.35);
+  --apple-glass-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.58);
+
+  /* Strictly Interior Hover Illumination Tokens (Dark — ZERO outer glow) */
+  --apple-hover-spot: rgba(255, 255, 255, 0.14);
+  --apple-hover-spot-tint: rgba(92, 164, 255, 0.20);
+  --apple-hover-spot-soft: rgba(255, 255, 255, 0.12);
+  --apple-inner-hover-neutral:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 18px rgba(255, 255, 255, 0.06);
+  --apple-inner-hover-blue:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -1px 0 rgba(0, 24, 72, 0.28),
+    inset 0 0 24px rgba(155, 210, 255, 0.26);
+  --apple-inner-hover-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 28px rgba(56, 139, 255, 0.08);
+
+  --apple-shadow-card: none;
+  --apple-shadow-hover: none;
+  --apple-shadow-sheet: 0 28px 72px -16px rgba(0, 0, 0, 0.72), 0 8px 24px -6px rgba(0, 0, 0, 0.46);
+
+  /* Dark Aliases */
+  --m3-bg: var(--apple-canvas);
+  --m3-surface-dim: #0E0F12;
+  --m3-surface: var(--apple-surface);
+  --m3-surface-low: var(--apple-surface-secondary);
+  --m3-surface-container: var(--apple-surface-tertiary);
+  --m3-surface-high: rgba(255, 255, 255, 0.085);
+  --m3-surface-highest: rgba(255, 255, 255, 0.13);
+
+  --m3-outline: var(--apple-separator-strong);
+  --m3-outline-subtle: var(--apple-separator);
+
+  --m3-text: var(--apple-text);
+  --m3-text-secondary: var(--apple-text-secondary);
+  --m3-text-muted: var(--apple-text-muted);
+
+  --m3-primary: var(--apple-blue);
+  --m3-primary-hover: var(--apple-blue-hover);
+  --m3-on-primary: #FFFFFF;
+  --m3-primary-container: var(--apple-blue-tint);
+  --m3-on-primary-container: var(--apple-blue-text-on-tint);
+
+  --m3-secondary: var(--apple-text-secondary);
+  --m3-secondary-container: var(--apple-fill-tertiary);
+  --m3-on-secondary-container: var(--apple-text);
+
+  --m3-tertiary: #7D7AFF;
+  --m3-tertiary-container: var(--apple-indigo-tint);
+  --m3-on-tertiary-container: #B5B4FF;
+
+  --m3-inverse-surface: rgba(42, 44, 50, 0.94);
+  --m3-inverse-on-surface: #F2F3F5;
+  --m3-inverse-primary: #66B2FF;
+
+  --m3-success: var(--apple-green);
+  --m3-success-bg: var(--apple-green-tint);
+  --m3-on-success-container: #98F5B1;
+  --m3-warning: var(--apple-orange);
+  --m3-warning-bg: var(--apple-orange-tint);
+  --m3-on-warning-container: #FFD180;
+  --m3-error: var(--apple-red);
+  --m3-on-error: #FFFFFF;
+  --m3-error-bg: var(--apple-red-tint);
+  --m3-on-error-container: #FFA8A3;
+  --m3-violet: #7D7AFF;
+  --m3-violet-bg: var(--apple-indigo-tint);
+
+  --chart-1: #2F8CFF;
+  --chart-2: #40C8E0;
+  --chart-3: #7D7AFF;
+  --chart-4: #FF9F0A;
+  --chart-5: #98989D;
+}

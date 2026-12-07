@@ -1,0 +1,1806 @@
+{
+  "metadata": {
+    "title": "Apple Design Language — HIG and Liquid Glass Knowledge Base",
+    "version": "1.0",
+    "compiled_on": "2026-10-22",
+    "primary_use": "AI-driven interface design and implementation agent",
+    "target_outputs": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "native Apple design planning"
+    ],
+    "source_scope": "Uploaded Apple resource index plus official Apple pages and WWDC25 sessions searched during this review.",
+    "completeness_statement": "Detailed reference for the reviewed and inventoried source set. Not a verbatim mirror or claim to cover every page in Apple’s continuously updated documentation catalogue.",
+    "companion_markdown": "apple_design_language_complete_guide.md",
+    "core_source_urls": [
+      "https://developer.apple.com/documentation/technologyoverviews/liquid-glass",
+      "https://developer.apple.com/design/human-interface-guidelines",
+      "https://developer.apple.com/design/",
+      "https://developer.apple.com/design/human-interface-guidelines/materials",
+      "https://developer.apple.com/design/human-interface-guidelines/design-principles/",
+      "https://developer.apple.com/videos/play/wwdc2025/219/",
+      "https://developer.apple.com/videos/play/wwdc2025/356/"
+    ]
+  },
+  "evidence_policy": {
+    "classes": [
+      {
+        "id": "apple_guidance",
+        "definition": "A rule or description supported by current Apple HIG, developer documentation, or an official Apple video transcript."
+      },
+      {
+        "id": "implementation_interpretation",
+        "definition": "A proposed translation for web HTML/CSS/JavaScript; not an official Apple design token, native API, or exact behavior."
+      },
+      {
+        "id": "validation_rule",
+        "definition": "A testable criterion an agent should apply to output."
+      }
+    ],
+    "precedence": [
+      "Current relevant Apple HIG/API page for target platform and SDK",
+      "Current Apple technology overview and implementation guide",
+      "Official Apple WWDC session explaining behavior and rationale",
+      "Apple Design Resources and platform conventions",
+      "This knowledge base implementation interpretation",
+      "Generic visual imitation or unsupported assumption"
+    ],
+    "limitations": [
+      "Some Apple developer documentation renders as a JavaScript-only shell in text-oriented retrieval; indexed Apple content and official video transcripts were used where available.",
+      "The resource inventory intentionally preserves links that were not individually content-audited; their status is explicit.",
+      "Native Liquid Glass behavior is not equivalent to CSS backdrop blur, gradients, and shadow.",
+      "API spelling, availability, OS support, and documentation organization can change; re-check current Apple sources before shipping."
+    ]
+  },
+  "core_model": {
+    "description": "Apple design is a coherent system joining purpose, interaction, content hierarchy, material, shape, typography, motion, accessibility, and platform behavior. Liquid Glass is not an independent skin.",
+    "layers": [
+      {
+        "id": "content_layer",
+        "purpose": "The material users read, inspect, browse, edit, or manipulate.",
+        "examples": [
+          "documents",
+          "tables",
+          "lists",
+          "maps",
+          "media",
+          "forms",
+          "data visualizations",
+          "primary work canvas"
+        ],
+        "default_treatment": "Use a dependable content surface; use standard materials/effects for internal grouping when needed.",
+        "liquid_glass_default": false
+      },
+      {
+        "id": "functional_layer",
+        "purpose": "Navigation and controls that float above or frame content.",
+        "examples": [
+          "toolbars",
+          "tab bars",
+          "navigation controls",
+          "sidebars",
+          "selected floating controls"
+        ],
+        "default_treatment": "Use native Liquid Glass when supported; web implementations may use restrained regular-like glass as an approximation.",
+        "liquid_glass_default": true
+      },
+      {
+        "id": "transient_layer",
+        "purpose": "Short-lived menus, popovers, action surfaces, and sheets related to a trigger/task.",
+        "examples": [
+          "menus",
+          "popover",
+          "sheet",
+          "action sheet"
+        ],
+        "default_treatment": "Preserve source-action relationship and platform-appropriate modality; avoid unnecessary stacked glass."
+      },
+      {
+        "id": "state_accessibility_layer",
+        "purpose": "State feedback and adaptations for input, appearance, and accessibility.",
+        "examples": [
+          "focus ring",
+          "selected state",
+          "loading",
+          "error",
+          "reduced transparency",
+          "increased contrast",
+          "reduced motion"
+        ],
+        "default_treatment": "Explicitly design and test; never depend on blur or color alone."
+      }
+    ],
+    "non_negotiable_rules": [
+      {
+        "id": "LAYER-01",
+        "rule": "Keep the content layer distinct from navigation and controls.",
+        "evidence": "apple_guidance",
+        "source_urls": [
+          "https://developer.apple.com/design/human-interface-guidelines/materials",
+          "https://developer.apple.com/design/human-interface-guidelines/layout"
+        ]
+      },
+      {
+        "id": "GLASS-01",
+        "rule": "Reserve Liquid Glass primarily for the functional/navigation layer, not the main content layer.",
+        "evidence": "apple_guidance",
+        "source_urls": [
+          "https://developer.apple.com/design/human-interface-guidelines/materials",
+          "https://developer.apple.com/videos/play/wwdc2025/219/"
+        ]
+      },
+      {
+        "id": "GLASS-02",
+        "rule": "Do not stack glass on glass; use fills, transparency, or vibrancy for foreground content over a glass surface.",
+        "evidence": "apple_guidance",
+        "source_urls": [
+          "https://developer.apple.com/videos/play/wwdc2025/219/"
+        ]
+      },
+      {
+        "id": "GLASS-03",
+        "rule": "Regular is the default glass variant. Clear is restricted to media-rich content and requires carefully managed dimming and bold, bright foreground content.",
+        "evidence": "apple_guidance",
+        "source_urls": [
+          "https://developer.apple.com/design/human-interface-guidelines/materials",
+          "https://developer.apple.com/videos/play/wwdc2025/219/"
+        ]
+      },
+      {
+        "id": "GLASS-04",
+        "rule": "Do not tint all controls; use color selectively to emphasize primary or functionally distinct actions.",
+        "evidence": "apple_guidance",
+        "source_urls": [
+          "https://developer.apple.com/videos/play/wwdc2025/219/",
+          "https://developer.apple.com/design/human-interface-guidelines/color"
+        ]
+      },
+      {
+        "id": "ADAPT-01",
+        "rule": "Design for adaptation to appearance, text size, input method, viewport/window size, language direction, and accessibility settings.",
+        "evidence": "apple_guidance",
+        "source_urls": [
+          "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+          "https://developer.apple.com/design/human-interface-guidelines/layout"
+        ]
+      },
+      {
+        "id": "STATE-01",
+        "rule": "Interactive components require clear, predictable feedback and recoverable outcomes.",
+        "evidence": "apple_guidance",
+        "source_urls": [
+          "https://developer.apple.com/design/human-interface-guidelines/design-principles/",
+          "https://developer.apple.com/design/human-interface-guidelines/feedback"
+        ]
+      },
+      {
+        "id": "WEB-01",
+        "rule": "Do not claim CSS blur is equivalent to native Liquid Glass or claim an API behavior that was not implemented and verified.",
+        "evidence": "implementation_interpretation",
+        "source_urls": [
+          "https://developer.apple.com/documentation/technologyoverviews/liquid-glass",
+          "https://developer.apple.com/documentation/TechnologyOverviews/adopting-liquid-glass"
+        ]
+      }
+    ]
+  },
+  "design_principles": [
+    {
+      "id": "purpose",
+      "name": "Purpose",
+      "tagline": "Make something meaningful.",
+      "practices": [
+        "Identify the actual user need and product value.",
+        "Keep the most important tasks and outcomes in focus.",
+        "Investigate existing solutions and define meaningful differentiation."
+      ],
+      "agent_questions": [
+        "What user goal does this screen serve?",
+        "What is the primary task or information?",
+        "What can be removed without harming task success?"
+      ]
+    },
+    {
+      "id": "agency",
+      "name": "Agency",
+      "tagline": "Let people do things their own way.",
+      "practices": [
+        "Make actions direct and understandable.",
+        "Permit exploration when a forced flow is unnecessary.",
+        "Show current state and feedback.",
+        "Provide undo, cancel, back, or another recovery path where suitable."
+      ],
+      "agent_questions": [
+        "Can the user predict the result?",
+        "Is the current state visible?",
+        "Can they recover without losing work?"
+      ]
+    },
+    {
+      "id": "responsibility",
+      "name": "Responsibility",
+      "tagline": "Act in people's best interest.",
+      "practices": [
+        "Be transparent about behavior, permission requests, and data use.",
+        "Collect only what the product needs.",
+        "Protect information and anticipate misuse or harm."
+      ],
+      "agent_questions": [
+        "Is the request for permission explained in context?",
+        "Is sensitive information exposed unnecessarily?",
+        "Are consequential actions handled safely?"
+      ]
+    },
+    {
+      "id": "familiarity",
+      "name": "Familiarity",
+      "tagline": "Build on what people know.",
+      "practices": [
+        "Use established concepts and predictable controls.",
+        "Repeat established behaviors consistently.",
+        "Provide clear feedback when a control is available or a state changes."
+      ],
+      "agent_questions": [
+        "Does the control behave as it looks?",
+        "Are familiar actions represented consistently?",
+        "Is feedback unambiguous?"
+      ]
+    },
+    {
+      "id": "flexibility",
+      "name": "Flexibility",
+      "tagline": "Adapt to diverse contexts and needs.",
+      "practices": [
+        "Support different abilities, input modes, preferences, sizes, languages, and platforms.",
+        "Preserve context as layouts adapt.",
+        "Prioritize accessibility from the beginning."
+      ],
+      "agent_questions": [
+        "What happens at narrow width or large text?",
+        "Does keyboard-only use work?",
+        "Are RTL and reduced-motion variants supported?"
+      ]
+    },
+    {
+      "id": "simplicity",
+      "name": "Simplicity",
+      "tagline": "Be clear and direct.",
+      "practices": [
+        "Remove unnecessary elements; simplicity is not empty minimalism.",
+        "Use clear labels and hierarchy.",
+        "Progressively disclose secondary complexity."
+      ],
+      "agent_questions": [
+        "Does each element earn its place?",
+        "Are primary and secondary actions distinguishable?",
+        "Can secondary options be discovered without persistent clutter?"
+      ]
+    },
+    {
+      "id": "craft",
+      "name": "Craft",
+      "tagline": "Care about every detail.",
+      "practices": [
+        "Refine visuals, wording, motion, audio, performance, states, and edge cases.",
+        "Prototype and test under realistic conditions.",
+        "Continue maintenance and adaptation after launch."
+      ],
+      "agent_questions": [
+        "Are all relevant states designed?",
+        "Does the interface work with real data and long labels?",
+        "Is the interface responsive and reliable?"
+      ]
+    },
+    {
+      "id": "delight",
+      "name": "Delight",
+      "tagline": "Make it human.",
+      "practices": [
+        "Choose the emotion appropriate to the product.",
+        "Make meaningful interactions satisfying.",
+        "Avoid decoration that interferes with the task."
+      ],
+      "agent_questions": [
+        "Does this detail improve clarity, feedback, or emotional quality?",
+        "Is it merely visual noise?"
+      ]
+    }
+  ],
+  "liquid_glass": {
+    "definition": "A dynamic digital material combining optical properties associated with glass and fluid, responsive behavior. Apple describes it as a meta-material that bends, shapes, and concentrates light in real time; it is more than a blur or static translucent fill.",
+    "design_intent": [
+      "Unify visual language across Apple platforms while allowing platform-specific adaptation.",
+      "Create a functional layer for navigation and controls that lets content remain visible.",
+      "Use material and motion together to communicate depth, interactivity, source relationships, and continuity."
+    ],
+    "visual_properties": [
+      {
+        "id": "lensing",
+        "description": "Dynamic bending/concentrating of light communicates shape, presence, and layering."
+      },
+      {
+        "id": "transparency",
+        "description": "Underlying content remains visible when legibility permits."
+      },
+      {
+        "id": "adaptive_tint_and_range",
+        "description": "Material tint and dynamic range shift against underlying content for readable foreground elements."
+      },
+      {
+        "id": "highlights",
+        "description": "Light and geometry define the material silhouette; native effects can respond to environment/device movement."
+      },
+      {
+        "id": "contextual_shadow",
+        "description": "Shadow separation varies with content behind the glass, becoming stronger where necessary for legibility."
+      },
+      {
+        "id": "interactive_illumination",
+        "description": "Interaction can energize/illuminate the material and nearby glass surfaces."
+      },
+      {
+        "id": "morphing",
+        "description": "Related shapes and controls may blend or morph while keeping the impression of one functional plane."
+      },
+      {
+        "id": "size_adaptation",
+        "description": "Larger surfaces can be visually more substantial, with stronger shadows and lensing than small controls."
+      },
+      {
+        "id": "focus_adaptation",
+        "description": "Native material can recede when a Mac/iPad window loses focus."
+      }
+    ],
+    "variants": {
+      "regular": {
+        "role": "default, most versatile variant",
+        "adaptive": true,
+        "allowed_context": "Any appropriate functional surface/size, subject to hierarchy and legibility",
+        "native_notes": "Adapts with context; foreground content can receive automatic contrast behavior.",
+        "agent_rule": "Choose first for an eligible glass surface."
+      },
+      "clear": {
+        "role": "restricted variant for visually rich media backgrounds",
+        "adaptive": false,
+        "allowed_context": "Only when all three conditions pass: media-rich background; dimming will not harm content; foreground content is bold and bright.",
+        "native_notes": "More transparent; requires a dimming layer for foreground legibility; localized dimming can preserve more media vibrancy for small surfaces.",
+        "agent_rule": "Do not use as a general transparent-panel default; prefer regular if any condition fails."
+      }
+    },
+    "explicit_rules": [
+      "Do not put Liquid Glass on the main content layer or data-rich content surfaces as a default.",
+      "Avoid glass-on-glass stacking.",
+      "Apply material to the custom control surface itself rather than indiscriminately to its inner views.",
+      "Prefer standard components because native controls receive system material/behavior updates automatically.",
+      "Use custom Liquid Glass effects sparingly and only for important functional elements.",
+      "Do not mix Regular and Clear as if they are interchangeable styles.",
+      "Tint only primary or functionally distinct actions, not every toolbar button or control.",
+      "Keep content and Liquid Glass from intersecting in steady states when that creates visual noise.",
+      "Use scroll-edge effects only where floating interface elements overlap scrolling content; these effects are functional, not decorative."
+    ],
+    "adaptive_behavior": {
+      "small_elements": [
+        "Navigation bars and tab bars may change appearance with content underneath and switch between light/dark styles."
+      ],
+      "large_elements": [
+        "Menus and sidebars adapt to context but may not flip light/dark in the same way because large transitions can be distracting.",
+        "Foreground symbols and glyphs adapt for contrast in native Regular glass."
+      ],
+      "scroll_edges": [
+        "Soft/dissolving edge treatment can fade content under floating controls; hard treatment provides uniform separation for pinned accessory views/table headings.",
+        "Prefer automatic behavior when available; use one effect per scroll view and test custom styles."
+      ],
+      "focus": [
+        "When a window loses focus on Mac/iPad, native Liquid Glass can visually recede."
+      ],
+      "input": [
+        "Native material motion can respond more emphatically to touch and more subtly to trackpad/pointer interaction."
+      ]
+    },
+    "shape_geometry": {
+      "fixed_radius": "A shape with a constant corner radius.",
+      "capsule": "Corner radius equals half the container height.",
+      "concentric": "Inner radius relates to parent radius and padding; maintains nested geometric harmony.",
+      "guidance": [
+        "Align radii/margins around shared centers where appropriate.",
+        "Avoid pinched/flared nested corners.",
+        "Use a fallback radius for components that can appear nested or standalone.",
+        "Leave adequate margin near device/window edges.",
+        "Use compact rounded rectangles for dense desktop controls where appropriate; capsules can emphasize larger/primary controls."
+      ]
+    },
+    "tint_and_color": [
+      "Use tint selectively for primary emphasis.",
+      "Do not tint all glass elements.",
+      "Let the background/content influence the appearance when implementing native glass.",
+      "Ensure legibility in light, dark, increased-contrast, and reduced-transparency contexts."
+    ],
+    "accessibility_behavior": {
+      "reduced_transparency": "Native Liquid Glass becomes frostier and obscures more underlying content.",
+      "increased_contrast": "Native treatment can become predominantly black or white with a contrasting border.",
+      "reduced_motion": "Native effects reduce intensity and disable elastic material properties.",
+      "web_translation": "Provide explicit alternatives; browser preference features do not automatically equal every Apple system setting."
+    },
+    "anti_patterns": [
+      "glass on every card/table/row",
+      "glass-on-glass layering",
+      "Clear variant without a stable legibility strategy",
+      "tinting every control",
+      "hard-coded single material color for every environment",
+      "using blur to compensate for weak information architecture",
+      "overlaying text on high-detail media without testing",
+      "unnecessary animation or heavy distortion"
+    ],
+    "source_urls": [
+      "https://developer.apple.com/documentation/technologyoverviews/liquid-glass",
+      "https://developer.apple.com/design/human-interface-guidelines/materials",
+      "https://developer.apple.com/videos/play/wwdc2025/219/",
+      "https://developer.apple.com/videos/play/wwdc2025/356/"
+    ]
+  },
+  "hig_foundations": {
+    "accessibility": {
+      "summary": "Design for interfaces that are intuitive, perceivable, and adaptable.",
+      "rules": [
+        "Do not rely on color or vision alone.",
+        "Support accessible names, roles, values, and state announcements.",
+        "Provide keyboard operation and visible focus for web interfaces.",
+        "Support text enlargement/reflow; Apple says ideally 200% for general apps and 140% for watchOS apps.",
+        "HIG button hit-region guidance: generally at least 44×44 pt, and 60×60 pt for visionOS.",
+        "Respect reduced motion and test reduced transparency/increased contrast.",
+        "Avoid flashing and fast repetitive motion."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+        "https://developer.apple.com/design/human-interface-guidelines/motion",
+        "https://developer.apple.com/design/human-interface-guidelines/buttons"
+      ]
+    },
+    "color": {
+      "summary": "Color communicates meaning, brand, status, and feedback.",
+      "rules": [
+        "Use semantic meaning consistently.",
+        "Do not communicate essential status by color alone.",
+        "Prefer system semantic colors in native apps.",
+        "Provide light/dark/increased-contrast variants for custom colors.",
+        "Test on representative backgrounds and lighting conditions."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/color"
+      ]
+    },
+    "dark_mode": {
+      "summary": "Appearance adaptation is system-wide and dynamic, not simple inversion.",
+      "rules": [
+        "Respect system appearance by default.",
+        "Do not hardcode colors that fail in Dark Mode.",
+        "Test Light, Dark, Increased Contrast, and Reduced Transparency.",
+        "Check image backgrounds, icon edges, and text contrast.",
+        "Native platform availability differs; confirm by platform."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/dark-mode"
+      ]
+    },
+    "layout": {
+      "summary": "Use grouping, spacing, alignment, progressive disclosure, adaptive layouts, and distinct content/control layers.",
+      "rules": [
+        "Give essential content sufficient space.",
+        "Extend relevant content/backgrounds edge-to-edge when appropriate.",
+        "Account for floating navigation above content.",
+        "Use background extension where platform support exists.",
+        "Adapt navigation and information density to available width.",
+        "Do not put critical macOS information below the window edge."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/layout"
+      ]
+    },
+    "typography_writing": {
+      "summary": "Create a clear type hierarchy, support Dynamic Type, and write concise action-oriented copy.",
+      "rules": [
+        "Prefer native semantic text styles in native apps.",
+        "Use scalable and reflowing type on web.",
+        "Avoid thin small text when legibility suffers.",
+        "Use direct verbs on buttons and links where appropriate.",
+        "Use neutral and specific alert/error copy.",
+        "Do not overgeneralize bold or alignment changes observed in specific refreshed UI contexts."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/typography",
+        "https://developer.apple.com/design/human-interface-guidelines/writing",
+        "https://developer.apple.com/design/human-interface-guidelines/accessibility"
+      ]
+    },
+    "icons_sf_symbols": {
+      "summary": "Use familiar symbols that align typographically and behaviorally with the platform.",
+      "rules": [
+        "Prefer SF Symbols for supported native use cases and inspect symbol availability for target OS.",
+        "Use text when an icon is ambiguous.",
+        "Respect SF Symbols usage terms; do not use symbols or confusingly similar art in prohibited trademark roles.",
+        "Use correct RTL variants for directional symbols; do not mirror everything.",
+        "Use Icon Composer/current templates for layered icons."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/icons",
+        "https://developer.apple.com/design/human-interface-guidelines/sf-symbols",
+        "https://developer.apple.com/sf-symbols/",
+        "https://developer.apple.com/documentation/iconcomposer"
+      ]
+    },
+    "images": {
+      "summary": "Images should render sharply, carry correct color profiles, and preserve legibility across platform/appearance variants.",
+      "rules": [
+        "Choose asset format and scale for content type and platform.",
+        "Include color profiles and test real devices.",
+        "Keep text over images legible using contrast/supporting surfaces.",
+        "Use appropriate safe areas for layered tvOS artwork."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/images"
+      ]
+    },
+    "motion": {
+      "summary": "Motion communicates state, feedback, continuity, and spatial relationships.",
+      "rules": [
+        "Use motion purposefully.",
+        "Respect Reduce Motion.",
+        "Avoid excess fast/blinking/zooming/parallax and unnecessary depth movement.",
+        "Use a fade or simpler transition when movement can cause discomfort.",
+        "Keep animation tied to an interaction or state change."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/motion",
+        "https://developer.apple.com/design/human-interface-guidelines/accessibility"
+      ]
+    },
+    "right_to_left": {
+      "summary": "Layouts and directional semantics should adapt to the reading direction and locale.",
+      "rules": [
+        "Use logical CSS properties.",
+        "Mirror directional navigation where appropriate, not media or all icons.",
+        "Test text alignment, mixed scripts, numerals, dates, currencies, and math."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/right-to-left"
+      ]
+    },
+    "privacy": {
+      "summary": "Act transparently and collect only what is necessary.",
+      "rules": [
+        "Explain permission requests in context.",
+        "Avoid exposing sensitive information in notifications or transient UI.",
+        "Design high-impact actions and security states clearly."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines"
+      ]
+    },
+    "spatial_layout": {
+      "summary": "visionOS needs comfortable, field-of-view-aware layout and non-distracting spatial behavior.",
+      "rules": [
+        "Keep important content near the comfortable central field of view.",
+        "Avoid distracting motion and bright/high-contrast peripheral elements.",
+        "Prevent interactive elements from overlapping.",
+        "Use spatial interaction and depth intentionally."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/spatial-layout"
+      ]
+    },
+    "app_icons_branding": {
+      "summary": "App icons need a simple recognizable idea, platform-specific layers/masks, and consistent variants.",
+      "rules": [
+        "Use unmasked layers so system masking/effects remain correct.",
+        "Keep primary icon content centered and simple.",
+        "Maintain core visual identity across supported appearance variants.",
+        "Use current platform templates for exact dimensions.",
+        "Do not replicate Apple hardware or UI."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/app-icons",
+        "https://developer.apple.com/design/human-interface-guidelines/branding",
+        "https://developer.apple.com/design/resources/"
+      ]
+    }
+  },
+  "components": {
+    "toolbar": {
+      "purpose": "Frequent commands, controls, navigation, and search.",
+      "rules": [
+        "Group by function/frequency; avoid crowding.",
+        "Use concise view/document titles; do not title the window with the app name.",
+        "Prefer system Back/Close controls and familiar symbols.",
+        "Use More for secondary actions in space-constrained contexts.",
+        "Avoid duplicative backgrounds/borders where Liquid Glass and grouping already establish hierarchy."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/toolbars",
+        "https://developer.apple.com/design/human-interface-guidelines/navigation-bars"
+      ]
+    },
+    "tab_bar": {
+      "purpose": "Navigation among top-level sections.",
+      "rules": [
+        "Use for navigation, not contextual actions.",
+        "Keep current top-level destinations visible and the set focused.",
+        "Avoid overflow scenarios for frequently used tabs.",
+        "Consider adaptable sidebar navigation for complex structures.",
+        "Search can be a top-level tab when discovery is central."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/tab-bars"
+      ]
+    },
+    "sidebar": {
+      "purpose": "Navigation across areas, folders, collections, or deep content structures.",
+      "rules": [
+        "Use when space supports it; a tab bar may be better in compact contexts.",
+        "Keep hierarchy generally to two levels; use split view/content list if deeper.",
+        "Group hierarchy with disclosure controls and concise labels.",
+        "Allow hide/show when appropriate, but keep discoverability.",
+        "Extend rich content beneath floating sidebars when appropriate."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/sidebars",
+        "https://developer.apple.com/design/human-interface-guidelines/split-views"
+      ]
+    },
+    "button": {
+      "purpose": "Instantaneous action.",
+      "rules": [
+        "Style, content, and role should communicate function.",
+        "Use prominent style for likely primary action.",
+        "Use familiar symbols and/or verb-led short labels.",
+        "Provide a press state and adequate target size.",
+        "Do not create a custom appearance that imitates a reserved toggled state."
+      ],
+      "hit_region_guidance_pt": {
+        "general": "44x44",
+        "visionOS": "60x60"
+      },
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/buttons"
+      ]
+    },
+    "menus_context_menus": {
+      "purpose": "Expose related commands without permanently crowding the main interface.",
+      "rules": [
+        "Keep items relevant, succinct, and logically grouped.",
+        "Use contextual menus for commands relevant to the selected item.",
+        "Do not put rare advanced items into a context menu by default.",
+        "Provide an alternate path for important hidden commands.",
+        "Choose a pull-down menu for related actions; a pop-up button for mutually exclusive choices."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/menus",
+        "https://developer.apple.com/design/human-interface-guidelines/context-menus"
+      ]
+    },
+    "popover": {
+      "purpose": "Transient small content/functionality anchored to a trigger.",
+      "rules": [
+        "Keep it compact and clearly connected to its source.",
+        "Show one popover at a time; avoid cascades.",
+        "Save work when nonmodal popovers dismiss automatically.",
+        "In compact layouts, prefer a suitable sheet/full-screen pattern."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/popovers"
+      ]
+    },
+    "sheet": {
+      "purpose": "Scoped task related to current context.",
+      "rules": [
+        "Use for focused data entry/selection/short task.",
+        "For prolonged or complex workflows, consider full-screen, separate window, or another suitable pattern.",
+        "Display one sheet at a time from the main interface.",
+        "Dismiss back to the parent context."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/sheets",
+        "https://developer.apple.com/design/human-interface-guidelines/modality"
+      ]
+    },
+    "alert": {
+      "purpose": "Critical information needing immediate attention and often action.",
+      "rules": [
+        "Use sparingly and make the title specific.",
+        "Include useful actions; avoid information-only interruptions.",
+        "Avoid alerts for routine reversible actions.",
+        "Warn for unexpected, irreversible consequences."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/alerts",
+        "https://developer.apple.com/design/human-interface-guidelines/feedback"
+      ]
+    },
+    "search": {
+      "purpose": "Find content across a collection or within a well-defined scope.",
+      "rules": [
+        "Make important search easy to find.",
+        "Use concise placeholder text that communicates scope.",
+        "Offer suggestions/recent searches when helpful.",
+        "Refine results during typing when feasible.",
+        "Rank and categorize results; use scope filters/tokens when relevant.",
+        "Handle sidebar filtering and resizing."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/search-fields",
+        "https://developer.apple.com/design/human-interface-guidelines/searching"
+      ]
+    },
+    "list_table": {
+      "purpose": "Scannable row-based content and structured data.",
+      "rules": [
+        "Prefer row format for text; use collections for image-heavy varied content.",
+        "Keep row copy concise; use descriptive column headers.",
+        "Give clear persistent selection for hierarchy navigation.",
+        "Support sorting/resizing/editing/reordering where appropriate to task/platform.",
+        "Do not default to glass styling for data rows."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables"
+      ]
+    },
+    "toggle": {
+      "purpose": "Choose between opposing persistent states.",
+      "rules": [
+        "Use for on/off state, not multi-choice or one-time action.",
+        "Use checkbox for hierarchy/dependent settings when it communicates the structure better."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/toggles"
+      ]
+    },
+    "slider": {
+      "purpose": "Adjust a value across a range.",
+      "rules": [
+        "Use familiar minimum/maximum directions.",
+        "Show live feedback when beneficial.",
+        "Use an appropriate horizontal/circular style for the value model.",
+        "Use labels and endpoint icons where they aid understanding."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/sliders"
+      ]
+    },
+    "segmented_control": {
+      "purpose": "A small group of closely related choices/actions affecting one object or view.",
+      "rules": [
+        "Keep segment behavior consistent: either state selection or momentary action.",
+        "Limit segment count; current HIG gives practical ceilings around 5-7 wide / around 5 on iPhone.",
+        "Prefer one content type (text or icons) rather than a confusing mix.",
+        "Use concise noun/noun-phrase labels for selection choices."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/segmented-controls"
+      ]
+    },
+    "scroll_view": {
+      "purpose": "Reveal content larger than the viewport.",
+      "rules": [
+        "Support expected scrolling gestures, shortcuts, and indicators.",
+        "Make additional content discoverable.",
+        "Avoid same-axis nested scroll views when they compete.",
+        "Use scroll-edge effect only when scrollable content moves under floating UI.",
+        "Prefer automatic scroll-edge style when available and test custom styles for legibility."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/scroll-views"
+      ]
+    },
+    "drag_drop": {
+      "purpose": "Move/copy content between containers or apps.",
+      "rules": [
+        "Show drag representation and valid/invalid destination feedback.",
+        "Choose move/copy semantics predictably.",
+        "Provide alternatives for non-drag interactions.",
+        "Support undo/confirmation where it prevents irreversible mistakes.",
+        "Show progress for slow transfer/action."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/drag-and-drop"
+      ]
+    },
+    "progress": {
+      "purpose": "Communicate ongoing work and completion estimates.",
+      "rules": [
+        "Use determinate progress if duration/progress can be quantified.",
+        "Use indeterminate activity when progress cannot be quantified.",
+        "Show only while the operation is active and remove on completion."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/progress-indicators"
+      ]
+    },
+    "tooltip_help": {
+      "purpose": "Brief contextual explanation of a control or simple feature.",
+      "rules": [
+        "Describe the specific action, not the control name alone.",
+        "Keep concise; Apple suggests roughly 60-75 characters for many tooltips.",
+        "Do not make hover the sole path to essential functionality.",
+        "Use tutorials/help views for larger multi-step tasks."
+      ],
+      "source_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/tooltips",
+        "https://developer.apple.com/design/human-interface-guidelines/offering-help"
+      ]
+    }
+  },
+  "platform_adaptation": {
+    "ios": [
+      "Prioritize primary task/content and limit persistent controls.",
+      "Support reachable interactions, orientation, Dark Mode, Dynamic Type.",
+      "Use tab-based top-level navigation where it fits the app."
+    ],
+    "ipados": [
+      "Use split views/sidebar when wider layout benefits task.",
+      "Support window resizing and adaptable sidebar/tab navigation.",
+      "Integrate keyboard, pointer, touch, selection, and drag/drop coherently."
+    ],
+    "macos": [
+      "Support resizable/movable windows, menu bar, keyboard shortcuts, pointer, and customization where appropriate.",
+      "Use high-density layouts without unnecessary nesting.",
+      "Avoid putting critical actions at the bottom edge of windows."
+    ],
+    "tvos": [
+      "Optimize for focus/remote interaction, large-screen readability, and safe image layers.",
+      "Do not assume interface automatically adapts to TV size like phone UI."
+    ],
+    "watchos": [
+      "Prioritize glanceable, focused tasks and use watch-specific patterns.",
+      "Check current support for appearance/accessibility features rather than assuming universal support."
+    ],
+    "visionos": [
+      "Design for field of view, gaze/hand/pointer input, comfortable targets, and spatial comfort.",
+      "Keep important content centered where appropriate and avoid peripheral distractions."
+    ],
+    "web": [
+      "Use content-driven responsive layouts and browser-native accessible semantics.",
+      "Support keyboard, pointer, wheel/trackpad, and touch where relevant.",
+      "Use logical CSS properties for RTL and locale-aware content.",
+      "Treat Liquid Glass CSS as an approximation and include fallbacks."
+    ]
+  },
+  "native_apis": [
+    {
+      "name": "Applying Liquid Glass to custom views",
+      "platform": "SwiftUI",
+      "purpose": "Official how-to for custom glass, shapes, and transitions.",
+      "url": "https://developer.apple.com/documentation/swiftui/applying-liquid-glass-to-custom-views"
+    },
+    {
+      "name": "glassEffect(_:in:)",
+      "platform": "SwiftUI",
+      "purpose": "Applies a glass effect; defaults to regular glass and a capsule shape unless configured.",
+      "url": "https://developer.apple.com/documentation/swiftui/view/glasseffect(_:in:)"
+    },
+    {
+      "name": "GlassEffectContainer",
+      "platform": "SwiftUI",
+      "purpose": "Combines glass shapes; nearby paths can blend/morph and spacing controls blending onset.",
+      "url": "https://developer.apple.com/documentation/swiftui/glasseffectcontainer"
+    },
+    {
+      "name": "Glass",
+      "platform": "SwiftUI",
+      "purpose": "Glass style configuration, including interactive behavior.",
+      "url": "https://developer.apple.com/documentation/swiftui/glass"
+    },
+    {
+      "name": "Material",
+      "platform": "SwiftUI",
+      "purpose": "Standard materials for content structure; not interchangeable with Liquid Glass.",
+      "url": "https://developer.apple.com/documentation/swiftui/material"
+    },
+    {
+      "name": "UIVisualEffectView",
+      "platform": "UIKit",
+      "purpose": "Native visual effects container; not a guarantee of full Liquid Glass behavior.",
+      "url": "https://developer.apple.com/documentation/uikit/uivisualeffectview"
+    },
+    {
+      "name": "UIBlurEffect",
+      "platform": "UIKit",
+      "purpose": "Blur effect API reference.",
+      "url": "https://developer.apple.com/documentation/uikit/uiblureffect"
+    },
+    {
+      "name": "UIVibrancyEffect",
+      "platform": "UIKit",
+      "purpose": "Vibrancy effect API reference.",
+      "url": "https://developer.apple.com/documentation/uikit/uivibrancyeffect"
+    },
+    {
+      "name": "NSGlassEffectView",
+      "platform": "AppKit",
+      "purpose": "Reference listed in uploaded index; verify current SDK/API name and availability before use.",
+      "url": "https://developer.apple.com/documentation/appkit/nsglasseffectview"
+    },
+    {
+      "name": "backgroundExtensionEffect / UIBackgroundExtensionView",
+      "platform": "SwiftUI/UIKit",
+      "purpose": "Native support for extending full-bleed background/content under sidebars or inspectors; check current docs for exact symbol availability.",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/liquid-glass"
+    },
+    {
+      "name": "Animation and transitions",
+      "platform": "SwiftUI",
+      "purpose": "Coordinate state transitions while respecting Reduce Motion.",
+      "url": "https://developer.apple.com/documentation/swiftui/animation"
+    },
+    {
+      "name": "SF Symbols",
+      "platform": "Apple platforms",
+      "purpose": "Explore system symbols and variant behavior/availability.",
+      "url": "https://developer.apple.com/sf-symbols/"
+    },
+    {
+      "name": "Icon Composer",
+      "platform": "Apple platforms",
+      "purpose": "Create layered app icon treatments for the current system appearance.",
+      "url": "https://developer.apple.com/documentation/iconcomposer"
+    }
+  ],
+  "web_translation": {
+    "status": "implementation_interpretation_not_official_apple_css",
+    "principle": "Replicate functional layering and clarity, not just glass-like appearance. Keep content dependable; use glass-like material only on justified functional surfaces.",
+    "semantic_layers": [
+      "app_canvas",
+      "content_surface",
+      "navigation_layer",
+      "transient_layer",
+      "control_state_layer",
+      "accessibility_override_layer"
+    ],
+    "recommended_css_techniques": [
+      "backdrop-filter blur and saturation as optional approximation",
+      "translucent fill with a restrained edge/highlight",
+      "context-aware shadow and tint tokens",
+      "pseudo-element highlight only if it does not reduce clarity",
+      "CSS logical properties for RTL",
+      "prefers-color-scheme",
+      "prefers-reduced-motion",
+      "prefers-contrast where supported",
+      "explicit app-level reduced-transparency mode",
+      "solid surface fallback when backdrop filtering is unavailable"
+    ],
+    "constraints": [
+      "CSS cannot guarantee native Apple lensing/refraction or light simulation.",
+      "CSS does not automatically match all Apple accessibility settings.",
+      "Browser support/performance varies; include a solid fallback.",
+      "Do not claim Apple officially specifies the suggested CSS token values.",
+      "Test against the actual target screenshot, viewport, content background, and input mode."
+    ],
+    "token_contract": {
+      "official_apple_tokens_in_sample": false,
+      "rule": "Any CSS values selected by the agent must be labelled project-specific implementation tokens unless sourced from a current official Apple specification."
+    },
+    "regular_like_decision": [
+      "Element must belong to functional/navigation layer.",
+      "There must be a clear hierarchy reason to use a floating translucent surface.",
+      "Foreground content remains readable across dynamic backgrounds.",
+      "There is no unnecessary glass-on-glass stacking."
+    ],
+    "clear_like_decision": [
+      "Background is media-rich.",
+      "Dimming does not compromise the content experience.",
+      "Foreground content is bold and bright.",
+      "All three are required; otherwise use regular-like/opaque surface."
+    ]
+  },
+  "agent_protocol": [
+    {
+      "step": 1,
+      "name": "Establish context",
+      "actions": [
+        "Extract platform/OS, viewport/window range, input mode, locale/direction, appearance, accessibility requirements, task, content type, and existing design-system constraints.",
+        "Record assumptions; do not ask for information already supplied."
+      ]
+    },
+    {
+      "step": 2,
+      "name": "Classify layers",
+      "actions": [
+        "Label each element as content, content surface, functional/navigation surface, transient interaction, or state/accessibility layer.",
+        "Default content elements to no Liquid Glass."
+      ]
+    },
+    {
+      "step": 3,
+      "name": "Choose platform pattern",
+      "actions": [
+        "Choose the semantically correct component pattern (e.g., tab bar vs toolbar, menu vs popover vs sheet, toggle vs segmented control, table vs collection).",
+        "Do not use material to disguise a pattern mismatch."
+      ]
+    },
+    {
+      "step": 4,
+      "name": "Select material",
+      "actions": [
+        "Use Regular as default for eligible glass elements.",
+        "Use Clear only when all three documented conditions pass.",
+        "Inspect background content, contrast, nesting, tint, and stacking."
+      ]
+    },
+    {
+      "step": 5,
+      "name": "Enumerate states",
+      "actions": [
+        "Design relevant default, hover, focus, pressed, selected, disabled, loading, success, error, empty, offline, and partial-failure states."
+      ]
+    },
+    {
+      "step": 6,
+      "name": "Implement geometry/tokens",
+      "actions": [
+        "Use semantic tokens, responsive spacing, and concentric geometry where appropriate.",
+        "Mark invented web values as implementation choices, not Apple rules."
+      ]
+    },
+    {
+      "step": 7,
+      "name": "Design motion",
+      "actions": [
+        "Tie transition to triggering control/state.",
+        "Use reduced-motion alternatives and modest pointer effects."
+      ]
+    },
+    {
+      "step": 8,
+      "name": "Run accessibility/adaptation tests",
+      "actions": [
+        "Check contrast, enlarged text, keyboard/focus, accessible names/state, RTL, appearance modes, increased contrast, reduced motion/transparency, window resize, and errors."
+      ]
+    },
+    {
+      "step": 9,
+      "name": "Validate against references",
+      "actions": [
+        "Compare at matching viewport/scale and inspect spacing, type, shapes, blur, opacity, edge, icon, state and scrolling behavior.",
+        "Record discrepancies; do not claim exact parity without evidence."
+      ]
+    },
+    {
+      "step": 10,
+      "name": "Deliver evidence",
+      "actions": [
+        "Report assumptions, source links, native-vs-approximated behavior, tests performed, unresolved gaps, and changed modules/files."
+      ]
+    }
+  ],
+  "validation_checklist": [
+    {
+      "id": "hierarchy-content-first",
+      "group": "design_hierarchy",
+      "check": "Content remains the primary focus; glass is limited to justified controls/navigation."
+    },
+    {
+      "id": "no-glass-on-glass",
+      "group": "liquid_glass",
+      "check": "No accidental stacked glass surfaces."
+    },
+    {
+      "id": "clear-conditions",
+      "group": "liquid_glass",
+      "check": "Clear-like treatment passes the three Apple conditions: media-rich background, safe dimming, bold/bright foreground."
+    },
+    {
+      "id": "dynamic-legibility",
+      "group": "accessibility",
+      "check": "Foreground content stays readable across representative backgrounds, scroll positions, themes, and states."
+    },
+    {
+      "id": "fallback",
+      "group": "implementation",
+      "check": "Solid/opaque fallback exists when backdrop filtering is unavailable."
+    },
+    {
+      "id": "no-native-overclaim",
+      "group": "implementation",
+      "check": "Implementation report does not claim native refraction, automatic material morphing, haptics, or system accessibility behavior unless implemented and verified."
+    },
+    {
+      "id": "contrast",
+      "group": "accessibility",
+      "check": "Contrast is evaluated for normal, hover, selected, disabled, error, and appearance variants."
+    },
+    {
+      "id": "large-text",
+      "group": "accessibility",
+      "check": "Text enlargement/reflow works without clipping or hiding essential actions; aim for platform-appropriate HIG targets."
+    },
+    {
+      "id": "input",
+      "group": "accessibility",
+      "check": "Keyboard and focus behavior are functional; focus is visible; controls have accessible names/roles/states."
+    },
+    {
+      "id": "reduced-motion",
+      "group": "accessibility",
+      "check": "Reduced-motion preference reduces nonessential animation."
+    },
+    {
+      "id": "rtl",
+      "group": "localization",
+      "check": "RTL/mixed-script content is tested using logical properties and correct directional symbols."
+    },
+    {
+      "id": "layout-resize",
+      "group": "responsive",
+      "check": "Window/viewport resizing preserves task context and readable density."
+    },
+    {
+      "id": "pattern-fit",
+      "group": "component_behavior",
+      "check": "Navigation and controls use the pattern appropriate to their function; toolbars are not crowded."
+    },
+    {
+      "id": "transient-return",
+      "group": "component_behavior",
+      "check": "Popover/sheet/modal dismissal returns to the expected parent context and preserves user work."
+    },
+    {
+      "id": "state-coverage",
+      "group": "quality",
+      "check": "Empty, loading, error, success, offline, and partial-failure states are designed as relevant."
+    },
+    {
+      "id": "source-current",
+      "group": "maintenance",
+      "check": "Current official sources checked for rules tied to target OS/SDK; uncertainty is documented."
+    }
+  ],
+  "resource_inventory": [
+    {
+      "title": "Liquid Glass — Technology Overview",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/liquid-glass",
+      "category": "Technology overview",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Materials",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/materials",
+      "category": "HIG foundation",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Meet Liquid Glass — WWDC25 Session 219",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/219/",
+      "category": "Official WWDC/video learning resource",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Get to Know the New Design System — WWDC25 Session 356",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/356/",
+      "category": "Official WWDC/video learning resource",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Applying Liquid Glass to Custom Views — SwiftUI",
+      "url": "https://developer.apple.com/documentation/swiftui/applying-liquid-glass-to-custom-views",
+      "category": "Native implementation API/framework",
+      "origin": "uploaded_index",
+      "review_status": "listed_in_uploaded_index_not_individually_content_audited",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "glassEffect(_:in:) — SwiftUI View",
+      "url": "https://developer.apple.com/documentation/swiftui/view/glasseffect(_:in:)",
+      "category": "Native implementation API/framework",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Glass — SwiftUI",
+      "url": "https://developer.apple.com/documentation/swiftui/glass",
+      "category": "Native implementation API/framework",
+      "origin": "uploaded_index",
+      "review_status": "listed_in_uploaded_index_not_individually_content_audited",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "GlassEffectContainer — SwiftUI",
+      "url": "https://developer.apple.com/documentation/swiftui/glasseffectcontainer",
+      "category": "Native implementation API/framework",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Material — SwiftUI",
+      "url": "https://developer.apple.com/documentation/swiftui/material",
+      "category": "Native implementation API/framework",
+      "origin": "uploaded_index",
+      "review_status": "listed_in_uploaded_index_not_individually_content_audited",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "UIVisualEffectView — UIKit",
+      "url": "https://developer.apple.com/documentation/uikit/uivisualeffectview",
+      "category": "Native implementation API/framework",
+      "origin": "uploaded_index",
+      "review_status": "listed_in_uploaded_index_not_individually_content_audited",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "NSGlassEffectView — AppKit (verify current API name/availability)",
+      "url": "https://developer.apple.com/documentation/appkit/nsglasseffectview",
+      "category": "Native implementation API/framework",
+      "origin": "uploaded_index",
+      "review_status": "listed_in_uploaded_index_not_individually_content_audited",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "UIKit Framework",
+      "url": "https://developer.apple.com/documentation/uikit",
+      "category": "Native implementation API/framework",
+      "origin": "uploaded_index",
+      "review_status": "listed_in_uploaded_index_not_individually_content_audited",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "SwiftUI Framework",
+      "url": "https://developer.apple.com/documentation/swiftui",
+      "category": "Native implementation API/framework",
+      "origin": "uploaded_index",
+      "review_status": "listed_in_uploaded_index_not_individually_content_audited",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "AppKit Framework",
+      "url": "https://developer.apple.com/documentation/appkit",
+      "category": "Native implementation API/framework",
+      "origin": "uploaded_index",
+      "review_status": "listed_in_uploaded_index_not_individually_content_audited",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Human Interface Guidelines — Main Index",
+      "url": "https://developer.apple.com/design/human-interface-guidelines",
+      "category": "HIG index or platform topic",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Designing For Ios",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/designing-for-ios",
+      "category": "HIG foundation",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Foundations",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/foundations",
+      "category": "HIG foundation",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Accessibility",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+      "category": "HIG foundation",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Color",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/color",
+      "category": "HIG foundation",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Dark Mode",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/dark-mode",
+      "category": "HIG foundation",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Layout",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/layout",
+      "category": "HIG foundation",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Typography",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/typography",
+      "category": "HIG foundation",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Icons",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/icons",
+      "category": "HIG foundation",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Images",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/images",
+      "category": "HIG foundation",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Motion",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+      "category": "HIG foundation",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Right To Left",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/right-to-left",
+      "category": "HIG foundation",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Spatial Layout",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/spatial-layout",
+      "category": "HIG foundation",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Tab Bars",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/tab-bars",
+      "category": "HIG component/pattern",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Toolbars",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/toolbars",
+      "category": "HIG component/pattern",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Sidebars",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/sidebars",
+      "category": "HIG component/pattern",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Navigation Bars",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/navigation-bars",
+      "category": "HIG component/pattern",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Search Fields",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/search-fields",
+      "category": "HIG component/pattern",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Buttons",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/buttons",
+      "category": "HIG component/pattern",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Menus",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/menus",
+      "category": "HIG component/pattern",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Popovers",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/popovers",
+      "category": "HIG component/pattern",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Sheets",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/sheets",
+      "category": "HIG component/pattern",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Alerts",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/alerts",
+      "category": "HIG component/pattern",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Progress Indicators",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/progress-indicators",
+      "category": "HIG component/pattern",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Segmented Controls",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/segmented-controls",
+      "category": "HIG component/pattern",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Toggles",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/toggles",
+      "category": "HIG component/pattern",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Sliders",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/sliders",
+      "category": "HIG component/pattern",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Lists And Tables",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables",
+      "category": "HIG component/pattern",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Scroll Views",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/scroll-views",
+      "category": "HIG component/pattern",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Drag And Drop",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/drag-and-drop",
+      "category": "HIG component/pattern",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Context Menus",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/context-menus",
+      "category": "HIG component/pattern",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Tooltips",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/tooltips",
+      "category": "HIG component/pattern",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Build a SwiftUI App with the New Design — WWDC25 Session 323",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/323/",
+      "category": "Official WWDC/video learning resource",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Build a UIKit App with the New Design — WWDC25 Session 284",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/284/",
+      "category": "Official WWDC/video learning resource",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Build an AppKit App with the New Design — WWDC25 Session 310",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/310/",
+      "category": "Official WWDC/video learning resource",
+      "origin": "uploaded_index",
+      "review_status": "listed_in_uploaded_index_not_individually_content_audited",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "What's New in UIKit — WWDC25 Session 243",
+      "url": "https://developer.apple.com/videos/play/wwdc2025/243/",
+      "category": "Official WWDC/video learning resource",
+      "origin": "uploaded_index",
+      "review_status": "listed_in_uploaded_index_not_individually_content_audited",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "WWDC25 Session Directory",
+      "url": "https://developer.apple.com/videos/wwdc2025/",
+      "category": "Official WWDC/video learning resource",
+      "origin": "uploaded_index",
+      "review_status": "listed_in_uploaded_index_not_individually_content_audited",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "All Apple Developer Videos",
+      "url": "https://developer.apple.com/videos/",
+      "category": "Official WWDC/video learning resource",
+      "origin": "uploaded_index",
+      "review_status": "listed_in_uploaded_index_not_individually_content_audited",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Apple Developer Documentation Library",
+      "url": "https://developer.apple.com/documentation/",
+      "category": "Developer documentation/tooling",
+      "origin": "uploaded_index",
+      "review_status": "listed_in_uploaded_index_not_individually_content_audited",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Apple Design Resources",
+      "url": "https://developer.apple.com/design/resources/",
+      "category": "Official design tool/resource",
+      "origin": "uploaded_index",
+      "review_status": "direct_page_reviewed_and_indexed_content_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "SF Symbols — Download and Catalog",
+      "url": "https://developer.apple.com/sf-symbols/",
+      "category": "Official design tool/resource",
+      "origin": "uploaded_index",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "SF Symbols — Developer Documentation",
+      "url": "https://developer.apple.com/documentation/sf-symbols",
+      "category": "Official design tool/resource",
+      "origin": "uploaded_index",
+      "review_status": "listed_in_uploaded_index_not_individually_content_audited",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Icon Composer",
+      "url": "https://developer.apple.com/documentation/iconcomposer",
+      "category": "Official design tool/resource",
+      "origin": "uploaded_index",
+      "review_status": "listed_in_uploaded_index_not_individually_content_audited",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Apple Developer Downloads",
+      "url": "https://developer.apple.com/download/",
+      "category": "Official Apple design/developer entry point",
+      "origin": "uploaded_index",
+      "review_status": "listed_in_uploaded_index_not_individually_content_audited",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Apple Design Awards",
+      "url": "https://developer.apple.com/design/awards/",
+      "category": "Official design tool/resource",
+      "origin": "uploaded_index",
+      "review_status": "listed_in_uploaded_index_not_individually_content_audited",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "SwiftUI Animation",
+      "url": "https://developer.apple.com/documentation/swiftui/animation",
+      "category": "Native implementation API/framework",
+      "origin": "uploaded_index",
+      "review_status": "listed_in_uploaded_index_not_individually_content_audited",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "SwiftUI Transition",
+      "url": "https://developer.apple.com/documentation/swiftui/transition",
+      "category": "Native implementation API/framework",
+      "origin": "uploaded_index",
+      "review_status": "listed_in_uploaded_index_not_individually_content_audited",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "SwiftUI View",
+      "url": "https://developer.apple.com/documentation/swiftui/view",
+      "category": "Native implementation API/framework",
+      "origin": "uploaded_index",
+      "review_status": "listed_in_uploaded_index_not_individually_content_audited",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "UIVibrancyEffect — UIKit",
+      "url": "https://developer.apple.com/documentation/uikit/uivibrancyeffect",
+      "category": "Native implementation API/framework",
+      "origin": "uploaded_index",
+      "review_status": "listed_in_uploaded_index_not_individually_content_audited",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "UIBlurEffect — UIKit",
+      "url": "https://developer.apple.com/documentation/uikit/uiblureffect",
+      "category": "Native implementation API/framework",
+      "origin": "uploaded_index",
+      "review_status": "listed_in_uploaded_index_not_individually_content_audited",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Apple Developer Technologies and Sample Code",
+      "url": "https://developer.apple.com/documentation/technologies",
+      "category": "Developer documentation/tooling",
+      "origin": "uploaded_index",
+      "review_status": "listed_in_uploaded_index_not_individually_content_audited",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Adopting Liquid Glass — Technology Overview",
+      "url": "https://developer.apple.com/documentation/TechnologyOverviews/adopting-liquid-glass",
+      "category": "Technology overview",
+      "origin": "supplemental_official_source_discovered_during_review",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Design Principles",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/design-principles/",
+      "category": "HIG foundation",
+      "origin": "supplemental_official_source_discovered_during_review",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Searching",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/searching",
+      "category": "HIG index or platform topic",
+      "origin": "supplemental_official_source_discovered_during_review",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Split Views",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/split-views",
+      "category": "HIG index or platform topic",
+      "origin": "supplemental_official_source_discovered_during_review",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "SF Symbols — HIG",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/sf-symbols",
+      "category": "HIG foundation",
+      "origin": "supplemental_official_source_discovered_during_review",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Offering Help",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/offering-help",
+      "category": "HIG index or platform topic",
+      "origin": "supplemental_official_source_discovered_during_review",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    },
+    {
+      "title": "Modality",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/modality",
+      "category": "HIG index or platform topic",
+      "origin": "supplemental_official_source_discovered_during_review",
+      "review_status": "official_indexed_content_or_transcript_reviewed",
+      "authority": "official_apple_source",
+      "notes": "Use the live page as authoritative; names, redirects, API availability, and HIG organization can change."
+    }
+  ]
+}
