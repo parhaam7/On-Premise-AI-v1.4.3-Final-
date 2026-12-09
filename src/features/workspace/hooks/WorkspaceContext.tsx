@@ -677,7 +677,7 @@ export const WorkspaceProvider: React.FC<WorkspaceProviderProps> = ({
   }, []);
 
   const downloadStandaloneHtml = useCallback(async () => {
-    const filename = 'on-premise-ai-v1.3.html';
+    const filename = 'dide-negar-ai-v1.4.3.html';
     const syncHtmlAttrs = (rawHtml: string): string => {
       const dir = lang === 'fa' ? 'rtl' : 'ltr';
       const classAttr = theme === 'dark' ? ' class="dark"' : '';
@@ -686,6 +686,21 @@ export const WorkspaceProvider: React.FC<WorkspaceProviderProps> = ({
         `<html data-standalone="1" lang="${lang}" dir="${dir}"${classAttr}>`
       );
     };
+    if (typeof document !== 'undefined' && document.documentElement.dataset.standalone === '1') {
+      try {
+        const clone = document.documentElement.cloneNode(true) as HTMLElement;
+        const root = clone.querySelector('#root');
+        if (root) {
+          root.innerHTML = '';
+        }
+        const serialized = `<!doctype html>\n${clone.outerHTML}`;
+        downloadFile(filename, syncHtmlAttrs(serialized), 'text/html;charset=utf-8');
+        showToast(t(lang, 'Standalone HTML downloaded', 'فایل HTML مستقل دانلود شد'));
+        return;
+      } catch {
+        // Fall through to fetch
+      }
+    }
     try {
       const res = await fetch(`/${filename}?v=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) {

@@ -7,10 +7,10 @@
   color-scheme: light;
 
   /* Apple Typography Stack (Native SF Pro on Apple OS + next/font/google variables) */
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-fa: var(--font-vazirmatn), "Vazirmatn", -apple-system, BlinkMacSystemFont, var(--font-plus-jakarta-sans), Tahoma, system-ui, sans-serif;
-  --font-mono: "SF Mono", var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-plus-jakarta-sans, "Plus Jakarta Sans"), system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-plus-jakarta-sans, "Plus Jakarta Sans"), system-ui, sans-serif;
+  --font-fa: var(--font-vazirmatn, "Vazirmatn"), -apple-system, BlinkMacSystemFont, var(--font-plus-jakarta-sans, "Plus Jakarta Sans"), Tahoma, system-ui, sans-serif;
+  --font-mono: "SF Mono", var(--font-jetbrains-mono, "JetBrains Mono"), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Content Layer — Ultra-Minimal Light Palette */
   --apple-canvas: #F6F7F9;

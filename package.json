@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev --port 3000 --hostname 0.0.0.0",
     "build": "NODE_ENV=production next build",
+    "build:standalone": "NODE_ENV=production node scripts/build-standalone-html.mjs",
     "start": "NODE_ENV=production next start --port 3000 --hostname 0.0.0.0",
     "clean": "rm -rf .next dist out",
     "typecheck": "tsc --noEmit",

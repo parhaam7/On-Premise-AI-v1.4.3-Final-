@@ -246,7 +246,7 @@ export const SettingsPage: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] bg-[var(--apple-surface-secondary)] px-4 py-3 text-xs">
                 <div>
                   <div className="font-semibold text-[var(--apple-text)]">
-                    {tr('On Premise AI — Release v1.3', 'هوش مصنوعی درون‌سازمانی — نسخه ۱.۳')}
+                    {tr('Dide Negar AI Management — Release v.1.4.3', 'مدیریت هوش مصنوعی دیده‌نگار — نسخه ۱.۴.۳')}
                   </div>
                   <div className="text-[11px] text-[var(--apple-text-muted)]">
                     {tr(
@@ -255,7 +255,7 @@ export const SettingsPage: React.FC = () => {
                     )}
                   </div>
                 </div>
-                <span className="font-mono text-[11px] font-semibold text-[var(--apple-blue)]">v1.3.0</span>
+                <span className="font-mono text-[11px] font-semibold text-[var(--apple-blue)]">v.1.4.3</span>
               </div>
             </div>
           )}
@@ -743,7 +743,7 @@ export const SettingsPage: React.FC = () => {
                   type="button"
                   onClick={() => {
                     downloadFile(
-                      `onprem-ai-backup-${new Date().toISOString().slice(0, 10)}.json`,
+                      `dide-negar-ai-backup-${new Date().toISOString().slice(0, 10)}.json`,
                       JSON.stringify(db, null, 2),
                       'application/json'
                     );
